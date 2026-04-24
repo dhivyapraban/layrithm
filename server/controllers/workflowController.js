@@ -1,0 +1,73 @@
+const Block = require("../models/Block");
+const Workflow = require("../models/Workflow");
+
+const allowedTransitions = {
+  "Not Started": "In Progress",
+  "In Progress": "DRC",
+  DRC: "LVS",
+  LVS: "Review",
+  Review: "Completed",
+};
+
+exports.updateWorkflowStatus = async (
+  req,
+  res
+) => {
+  try {
+    const { blockId } = req.params;
+
+    const { newStatus } = req.body;
+
+    const block = await Block.findById(blockId);
+
+    if (!block) {
+      return res.status(404).json({
+        message: "Block not found",
+      });
+    }
+
+    // only assigned engineer
+    if (
+      block.assignedEngineer.toString() !==
+      req.user._id.toString()
+    ) {
+      return res.status(403).json({
+        message:
+          "Only assigned engineer can update workflow",
+      });
+    }
+
+    const validNextStatus =
+      allowedTransitions[block.status];
+
+    if (validNextStatus !== newStatus) {
+      return res.status(400).json({
+        message: `Invalid transition from ${block.status} to ${newStatus}`,
+      });
+    }
+
+    block.status = newStatus;
+
+    await block.save();
+
+    const workflow = await Workflow.findOne({
+      blockId,
+    });
+
+    workflow.history.push({
+      status: newStatus,
+      updatedBy: req.user._id,
+    });
+
+    await workflow.save();
+
+    res.status(200).json({
+      message: "Workflow updated",
+      block,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
