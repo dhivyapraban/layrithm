@@ -1,0 +1,8 @@
+express
+mongoose
+dotenv
+cors
+passport
+passport-google-oauth20
+express-session
+nodemon

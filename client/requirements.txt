@@ -1,0 +1,6 @@
+react
+react-dom
+react-router-dom
+axios
+recharts
+react-hot-toast
