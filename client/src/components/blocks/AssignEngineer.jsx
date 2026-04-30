@@ -3,6 +3,8 @@ import {
   useState,
 } from "react";
 
+import toast from "react-hot-toast";
+
 import {
   getEngineers,
 } from "../../api/userApi";
@@ -41,21 +43,32 @@ const AssignEngineer = ({
 
   const handleAssign =
     async () => {
+      if (!selected) {
+        toast.error(
+          "Please select an engineer"
+        );
+
+        return;
+      }
+
       try {
         await assignEngineer(
           blockId,
           selected
         );
 
-        alert(
-          "Engineer Assigned"
+        toast.success(
+          "Engineer assigned successfully"
         );
+
+        setSelected("");
 
         refreshBlocks();
       } catch (error) {
-        alert(
-          error.response.data
-            .message
+        toast.error(
+          error.response?.data
+            ?.message ||
+            "Assignment failed"
         );
       }
     };
@@ -65,18 +78,48 @@ const AssignEngineer = ({
       style={{
         marginTop:
           "10px",
+
+        display:
+          "flex",
+
+        flexDirection:
+          "column",
+
+        gap: "12px",
       }}
     >
       <select
+        value={selected}
         onChange={(e) =>
           setSelected(
             e.target.value
           )
         }
+        style={{
+          background:
+            "#0f172a",
+
+          border:
+            "1px solid #334155",
+
+          color:
+            "#f8fafc",
+
+          padding:
+            "12px 14px",
+
+          borderRadius:
+            "12px",
+
+          outline:
+            "none",
+
+          fontSize:
+            "14px",
+        }}
       >
-        <option>
-          Select
-          Engineer
+        <option value="">
+          Select Engineer
         </option>
 
         {engineers.map(
@@ -103,8 +146,36 @@ const AssignEngineer = ({
         onClick={
           handleAssign
         }
+        style={{
+          background:
+            "linear-gradient(135deg, #2563eb, #1d4ed8)",
+
+          color:
+            "white",
+
+          border:
+            "none",
+
+          padding:
+            "12px 16px",
+
+          borderRadius:
+            "12px",
+
+          fontWeight:
+            "700",
+
+          fontSize:
+            "14px",
+
+          cursor:
+            "pointer",
+
+          transition:
+            "0.2s ease",
+        }}
       >
-        Assign
+        Assign Engineer
       </button>
     </div>
   );

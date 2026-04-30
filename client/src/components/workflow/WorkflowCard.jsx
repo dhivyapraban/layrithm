@@ -6,6 +6,8 @@ import AssignEngineer from "../blocks/AssignEngineer";
 
 import ApprovalPanel from "../approval/ApprovalPanel";
 
+import toast from "react-hot-toast";
+
 const nextStageMap = {
   "Not Started":
     "In Progress",
@@ -62,9 +64,13 @@ const WorkflowCard = ({
           nextStage
         );
 
+        toast.success(
+          `Block moved to ${nextStage}`
+        );
+
         refreshBlocks();
       } catch (error) {
-        alert(
+        toast.error(
           error.response
             ?.data
             ?.message ||
@@ -191,6 +197,89 @@ const WorkflowCard = ({
           }
         </div>
       </div>
+
+      {/* PRIORITY ALERTS */}
+
+      {(block.isOverdue ||
+        block.complexity ===
+          "Critical") && (
+        <div
+          style={{
+            marginBottom:
+              "16px",
+
+            display:
+              "flex",
+
+            flexDirection:
+              "column",
+
+            gap: "10px",
+          }}
+        >
+          {block.isOverdue && (
+            <div
+              style={{
+                padding:
+                  "10px 12px",
+
+                borderRadius:
+                  "14px",
+
+                background:
+                  "rgba(239,68,68,0.12)",
+
+                border:
+                  "1px solid rgba(239,68,68,0.25)",
+
+                color:
+                  "#fca5a5",
+
+                fontSize:
+                  "12px",
+
+                fontWeight:
+                  "700",
+              }}
+            >
+              ⚠ Overdue Block —
+              Immediate action
+              required
+            </div>
+          )}
+
+          {block.complexity ===
+            "Critical" && (
+            <div
+              style={{
+                padding:
+                  "10px 12px",
+
+                borderRadius:
+                  "14px",
+
+                background:
+                  "rgba(245,158,11,0.12)",
+
+                border:
+                  "1px solid rgba(245,158,11,0.25)",
+
+                color:
+                  "#fbbf24",
+
+                fontSize:
+                  "12px",
+
+                fontWeight:
+                  "700",
+              }}
+            >
+              🚨 Critical Priority
+              Workflow Block
+            </div>
+          )}
+        </div>
+      )}
 
       {/* DESCRIPTION */}
 

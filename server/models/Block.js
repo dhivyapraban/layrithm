@@ -60,6 +60,30 @@ const blockSchema = new mongoose.Schema(
       default: "",
     },
 
+    /* NEW DEADLINE FIELD */
+
+    deadline: {
+      type: Date,
+
+      default: function () {
+        const created =
+          new Date();
+
+        const estimatedDays =
+          Math.ceil(
+            (this.baseHours ||
+              24) / 8
+          );
+
+        created.setDate(
+          created.getDate() +
+            estimatedDays
+        );
+
+        return created;
+      },
+    },
+
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
@@ -71,4 +95,38 @@ const blockSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model("Block", blockSchema);
+/* VIRTUAL OVERDUE STATUS */
+
+blockSchema.virtual(
+  "isOverdue"
+).get(function () {
+  return (
+    this.deadline &&
+    new Date() >
+      this.deadline &&
+    this.status !==
+      "Completed"
+  );
+});
+
+/* INCLUDE VIRTUALS */
+
+blockSchema.set(
+  "toJSON",
+  {
+    virtuals: true,
+  }
+);
+
+blockSchema.set(
+  "toObject",
+  {
+    virtuals: true,
+  }
+);
+
+module.exports =
+  mongoose.model(
+    "Block",
+    blockSchema
+  );

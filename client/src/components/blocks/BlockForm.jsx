@@ -2,6 +2,8 @@ import {
   useState,
 } from "react";
 
+import toast from "react-hot-toast";
+
 import {
   createBlock,
 } from "../../api/blockApi";
@@ -39,8 +41,8 @@ const BlockForm = ({
         formData
       );
 
-      alert(
-        "Block Created"
+      toast.success(
+        "Workflow block created successfully"
       );
 
       refreshBlocks();
@@ -56,9 +58,10 @@ const BlockForm = ({
         baseHours: "",
       });
     } catch (error) {
-      alert(
-        error.response.data
-          .message
+      toast.error(
+        error.response?.data
+          ?.message ||
+          "Failed to create block"
       );
     }
   };
@@ -75,7 +78,7 @@ const BlockForm = ({
         flexDirection:
           "column",
 
-        gap: "10px",
+        gap: "14px",
 
         marginTop: "20px",
       }}
@@ -93,7 +96,7 @@ const BlockForm = ({
 
       <input
         name="type"
-        placeholder="Type"
+        placeholder="Block Type"
         value={
           formData.type
         }
@@ -104,13 +107,20 @@ const BlockForm = ({
 
       <textarea
         name="description"
-        placeholder="Description"
+        placeholder="Workflow Description"
         value={
           formData.description
         }
         onChange={
           handleChange
         }
+        style={{
+          minHeight:
+            "100px",
+
+          resize:
+            "vertical",
+        }}
       />
 
       <input
@@ -126,7 +136,7 @@ const BlockForm = ({
 
       <input
         name="techNode"
-        placeholder="Tech Node"
+        placeholder="Technology Node (e.g. 7nm)"
         value={
           formData.techNode
         }
@@ -175,10 +185,37 @@ const BlockForm = ({
       <button
         type="submit"
         style={{
-          marginTop: "10px",
+          marginTop: "6px",
+
+          background:
+            "linear-gradient(135deg, #2563eb, #1d4ed8)",
+
+          color:
+            "white",
+
+          border:
+            "none",
+
+          padding:
+            "14px",
+
+          borderRadius:
+            "14px",
+
+          fontWeight:
+            "700",
+
+          fontSize:
+            "15px",
+
+          cursor:
+            "pointer",
+
+          transition:
+            "0.2s ease",
         }}
       >
-        Create Block
+        Create Workflow Block
       </button>
     </form>
   );

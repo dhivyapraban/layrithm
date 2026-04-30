@@ -72,6 +72,10 @@ const BlockTable = ({
               </th>
 
               <th>
+                Deadline
+              </th>
+
+              <th>
                 Tech Node
               </th>
             </tr>
@@ -81,234 +85,407 @@ const BlockTable = ({
             {blocks.length >
             0 ? (
               blocks.map(
-                (block) => (
-                  <tr
-                    key={
-                      block._id
-                    }
-                  >
-                    {/* BLOCK INFO */}
+                (block) => {
+                  const isCritical =
+                    block.complexity ===
+                    "Critical";
 
-                    <td
+                  const isOverdue =
+                    block.isOverdue;
+
+                  return (
+                    <tr
+                      key={
+                        block._id
+                      }
+
                       style={{
-                        minWidth:
-                          "280px",
+                        background:
+                          isOverdue
+                            ? "rgba(239,68,68,0.05)"
+                            : isCritical
+                            ? "rgba(220,38,38,0.04)"
+                            : "transparent",
+
+                        borderLeft:
+                          isOverdue
+                            ? "4px solid #ef4444"
+                            : isCritical
+                            ? "4px solid #dc2626"
+                            : "4px solid transparent",
+
+                        transition:
+                          "all 0.25s ease",
                       }}
                     >
-                      <div
+                      {/* BLOCK INFO */}
+
+                      <td
                         style={{
-                          display:
-                            "flex",
-
-                          flexDirection:
-                            "column",
-
-                          gap: "6px",
+                          minWidth:
+                            "280px",
                         }}
                       >
-                        <span
+                        <div
                           style={{
-                            fontWeight:
-                              "700",
+                            display:
+                              "flex",
 
-                            fontSize:
-                              "15px",
+                            flexDirection:
+                              "column",
 
-                            color:
-                              "#f8fafc",
+                            gap: "8px",
                           }}
                         >
+                          {/* TITLE */}
+
+                          <div
+                            style={{
+                              display:
+                                "flex",
+
+                              alignItems:
+                                "center",
+
+                              gap: "10px",
+
+                              flexWrap:
+                                "wrap",
+                            }}
+                          >
+                            <span
+                              style={{
+                                fontWeight:
+                                  "700",
+
+                                fontSize:
+                                  "15px",
+
+                                color:
+                                  "#f8fafc",
+                              }}
+                            >
+                              {
+                                block.name
+                              }
+                            </span>
+
+                            {/* ALERT BADGES */}
+
+                            {isOverdue && (
+                              <span
+                                style={{
+                                  padding:
+                                    "4px 10px",
+
+                                  borderRadius:
+                                    "999px",
+
+                                  background:
+                                    "rgba(239,68,68,0.18)",
+
+                                  border:
+                                    "1px solid rgba(239,68,68,0.35)",
+
+                                  color:
+                                    "#f87171",
+
+                                  fontSize:
+                                    "11px",
+
+                                  fontWeight:
+                                    "800",
+
+                                  letterSpacing:
+                                    "0.5px",
+                                }}
+                              >
+                                OVERDUE
+                              </span>
+                            )}
+
+                            {isCritical && (
+                              <span
+                                style={{
+                                  padding:
+                                    "4px 10px",
+
+                                  borderRadius:
+                                    "999px",
+
+                                  background:
+                                    "rgba(220,38,38,0.18)",
+
+                                  border:
+                                    "1px solid rgba(220,38,38,0.35)",
+
+                                  color:
+                                    "#fca5a5",
+
+                                  fontSize:
+                                    "11px",
+
+                                  fontWeight:
+                                    "800",
+
+                                  letterSpacing:
+                                    "0.5px",
+                                }}
+                              >
+                                HIGH PRIORITY
+                              </span>
+                            )}
+                          </div>
+
+                          {/* DESCRIPTION */}
+
+                          <span
+                            style={{
+                              color:
+                                "#94a3b8",
+
+                              fontSize:
+                                "13px",
+
+                              lineHeight:
+                                "1.5",
+                            }}
+                          >
+                            {block.description ||
+                              "No description available"}
+                          </span>
+
+                          {/* TYPE */}
+
+                          <span
+                            style={{
+                              color:
+                                "#64748b",
+
+                              fontSize:
+                                "12px",
+                            }}
+                          >
+                            {
+                              block.type
+                            }
+                          </span>
+                        </div>
+                      </td>
+
+                      {/* STATUS */}
+
+                      <td>
+                        <span
+                          className={`status-badge ${getStatusClass(
+                            block.status
+                          )}`}
+                        >
                           {
-                            block.name
+                            block.status
                           }
                         </span>
+                      </td>
 
+                      {/* COMPLEXITY */}
+
+                      <td>
+                        <span
+                          className={`complexity-badge ${getComplexityClass(
+                            block.complexity
+                          )}`}
+                        >
+                          {
+                            block.complexity
+                          }
+                        </span>
+                      </td>
+
+                      {/* EFFORT */}
+
+                      <td>
+                        <div
+                          style={{
+                            display:
+                              "flex",
+
+                            flexDirection:
+                              "column",
+
+                            gap: "4px",
+                          }}
+                        >
+                          <span
+                            style={{
+                              fontWeight:
+                                "700",
+
+                              color:
+                                "#f8fafc",
+                            }}
+                          >
+                            {
+                              block.estimatedEffort
+                            }{" "}
+                            hrs
+                          </span>
+
+                          <span
+                            style={{
+                              fontSize:
+                                "12px",
+
+                              color:
+                                "#64748b",
+                            }}
+                          >
+                            Estimated
+                            workload
+                          </span>
+                        </div>
+                      </td>
+
+                      {/* ENGINEER */}
+
+                      <td>
+                        <div
+                          style={{
+                            display:
+                              "flex",
+
+                            flexDirection:
+                              "column",
+
+                            gap: "4px",
+                          }}
+                        >
+                          <span
+                            style={{
+                              fontWeight:
+                                "600",
+
+                              color:
+                                "#e2e8f0",
+                            }}
+                          >
+                            {block
+                              .assignedEngineer
+                              ?.name ||
+                              "Unassigned"}
+                          </span>
+
+                          <span
+                            style={{
+                              fontSize:
+                                "12px",
+
+                              color:
+                                block.assignedEngineer
+                                  ? "#22c55e"
+                                  : "#ef4444",
+                            }}
+                          >
+                            {block.assignedEngineer
+                              ? "Assigned"
+                              : "Pending Assignment"}
+                          </span>
+                        </div>
+                      </td>
+
+                      {/* DEADLINE */}
+
+                      <td>
+                        <div
+                          style={{
+                            display:
+                              "flex",
+
+                            flexDirection:
+                              "column",
+
+                            gap: "6px",
+                          }}
+                        >
+                          <span
+                            style={{
+                              color:
+                                isOverdue
+                                  ? "#f87171"
+                                  : "#cbd5e1",
+
+                              fontWeight:
+                                "600",
+
+                              fontSize:
+                                "13px",
+                            }}
+                          >
+                            {block.deadline
+                              ? new Date(
+                                  block.deadline
+                                ).toLocaleDateString()
+                              : "N/A"}
+                          </span>
+
+                          <span
+                            style={{
+                              fontSize:
+                                "11px",
+
+                              color:
+                                isOverdue
+                                  ? "#ef4444"
+                                  : "#64748b",
+
+                              fontWeight:
+                                isOverdue
+                                  ? "700"
+                                  : "500",
+                            }}
+                          >
+                            {isOverdue
+                              ? "Deadline Exceeded"
+                              : "On Schedule"}
+                          </span>
+                        </div>
+                      </td>
+
+                      {/* TECH NODE */}
+
+                      <td>
                         <span
                           style={{
+                            padding:
+                              "8px 12px",
+
+                            borderRadius:
+                              "10px",
+
+                            background:
+                              "rgba(59,130,246,0.12)",
+
                             color:
-                              "#94a3b8",
+                              "#60a5fa",
 
                             fontSize:
                               "13px",
 
-                            lineHeight:
-                              "1.5",
-                          }}
-                        >
-                          {block.description ||
-                            "No description available"}
-                        </span>
-
-                        <span
-                          style={{
-                            color:
-                              "#64748b",
-
-                            fontSize:
-                              "12px",
-                          }}
-                        >
-                          {
-                            block.type
-                          }
-                        </span>
-                      </div>
-                    </td>
-
-                    {/* STATUS */}
-
-                    <td>
-                      <span
-                        className={`status-badge ${getStatusClass(
-                          block.status
-                        )}`}
-                      >
-                        {
-                          block.status
-                        }
-                      </span>
-                    </td>
-
-                    {/* COMPLEXITY */}
-
-                    <td>
-                      <span
-                        className={`complexity-badge ${getComplexityClass(
-                          block.complexity
-                        )}`}
-                      >
-                        {
-                          block.complexity
-                        }
-                      </span>
-                    </td>
-
-                    {/* EFFORT */}
-
-                    <td>
-                      <div
-                        style={{
-                          display:
-                            "flex",
-
-                          flexDirection:
-                            "column",
-
-                          gap: "4px",
-                        }}
-                      >
-                        <span
-                          style={{
-                            fontWeight:
-                              "700",
-
-                            color:
-                              "#f8fafc",
-                          }}
-                        >
-                          {
-                            block.estimatedEffort
-                          }{" "}
-                          hrs
-                        </span>
-
-                        <span
-                          style={{
-                            fontSize:
-                              "12px",
-
-                            color:
-                              "#64748b",
-                          }}
-                        >
-                          Estimated
-                          workload
-                        </span>
-                      </div>
-                    </td>
-
-                    {/* ENGINEER */}
-
-                    <td>
-                      <div
-                        style={{
-                          display:
-                            "flex",
-
-                          flexDirection:
-                            "column",
-
-                          gap: "4px",
-                        }}
-                      >
-                        <span
-                          style={{
                             fontWeight:
                               "600",
-
-                            color:
-                              "#e2e8f0",
                           }}
                         >
-                          {block
-                            .assignedEngineer
-                            ?.name ||
-                            "Unassigned"}
+                          {block.techNode ||
+                            "N/A"}
                         </span>
-
-                        <span
-                          style={{
-                            fontSize:
-                              "12px",
-
-                            color:
-                              block.assignedEngineer
-                                ? "#22c55e"
-                                : "#ef4444",
-                          }}
-                        >
-                          {block.assignedEngineer
-                            ? "Assigned"
-                            : "Pending Assignment"}
-                        </span>
-                      </div>
-                    </td>
-
-                    {/* TECH NODE */}
-
-                    <td>
-                      <span
-                        style={{
-                          padding:
-                            "8px 12px",
-
-                          borderRadius:
-                            "10px",
-
-                          background:
-                            "rgba(59,130,246,0.12)",
-
-                          color:
-                            "#60a5fa",
-
-                          fontSize:
-                            "13px",
-
-                          fontWeight:
-                            "600",
-                        }}
-                      >
-                        {block.techNode ||
-                          "N/A"}
-                      </span>
-                    </td>
-                  </tr>
-                )
+                      </td>
+                    </tr>
+                  );
+                }
               )
             ) : (
               <tr>
                 <td
-                  colSpan="6"
+                  colSpan="7"
                   style={{
                     textAlign:
                       "center",

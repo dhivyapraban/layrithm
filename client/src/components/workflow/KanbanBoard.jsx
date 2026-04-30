@@ -229,6 +229,147 @@ const KanbanBoard = ({
                 </div>
               </div>
 
+              {/* PRIORITY ALERTS */}
+
+              {filteredBlocks.some(
+                (block) =>
+                  block.isOverdue ||
+                  block.complexity ===
+                    "Critical"
+              ) && (
+                <div
+                  style={{
+                    display:
+                      "flex",
+
+                    flexDirection:
+                      "column",
+
+                    gap: "10px",
+                  }}
+                >
+                  {filteredBlocks
+                    .filter(
+                      (block) =>
+                        block.isOverdue ||
+                        block.complexity ===
+                          "Critical"
+                    )
+                    .slice(0, 2)
+                    .map((block) => (
+                      <div
+                        key={
+                          block._id
+                        }
+                        style={{
+                          padding:
+                            "12px",
+
+                          borderRadius:
+                            "16px",
+
+                          background:
+                            block.isOverdue
+                              ? "rgba(239,68,68,0.12)"
+                              : "rgba(245,158,11,0.12)",
+
+                          border:
+                            block.isOverdue
+                              ? "1px solid rgba(239,68,68,0.28)"
+                              : "1px solid rgba(245,158,11,0.28)",
+
+                          display:
+                            "flex",
+
+                          flexDirection:
+                            "column",
+
+                          gap: "6px",
+                        }}
+                      >
+                        <div
+                          style={{
+                            display:
+                              "flex",
+
+                            justifyContent:
+                              "space-between",
+
+                            alignItems:
+                              "center",
+
+                            gap: "10px",
+                          }}
+                        >
+                          <span
+                            style={{
+                              color:
+                                "#f8fafc",
+
+                              fontSize:
+                                "13px",
+
+                              fontWeight:
+                                "700",
+                            }}
+                          >
+                            {
+                              block.name
+                            }
+                          </span>
+
+                          <span
+                            style={{
+                              padding:
+                                "4px 8px",
+
+                              borderRadius:
+                                "999px",
+
+                              fontSize:
+                                "10px",
+
+                              fontWeight:
+                                "800",
+
+                              letterSpacing:
+                                "0.4px",
+
+                              background:
+                                block.isOverdue
+                                  ? "rgba(239,68,68,0.18)"
+                                  : "rgba(245,158,11,0.18)",
+
+                              color:
+                                block.isOverdue
+                                  ? "#f87171"
+                                  : "#fbbf24",
+                            }}
+                          >
+                            {block.isOverdue
+                              ? "OVERDUE"
+                              : "CRITICAL"}
+                          </span>
+                        </div>
+
+                        <span
+                          style={{
+                            fontSize:
+                              "11px",
+
+                            color:
+                              "#94a3b8",
+                          }}
+                        >
+                          {block.isOverdue
+                            ? "Deadline exceeded — immediate attention required"
+                            : "High-priority workflow block"}
+                        </span>
+                      </div>
+                    ))}
+                </div>
+              )}
+
               {/* COLUMN CONTENT */}
 
               <KanbanColumn

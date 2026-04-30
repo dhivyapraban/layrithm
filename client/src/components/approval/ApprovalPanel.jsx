@@ -2,6 +2,8 @@ import {
   useState,
 } from "react";
 
+import toast from "react-hot-toast";
+
 import {
   reviewBlock,
 } from "../../api/approvalApi";
@@ -25,15 +27,24 @@ const ApprovalPanel = ({
           comment
         );
 
-        alert(
-          `Block ${action}d`
-        );
+        if (
+          action ===
+          "approve"
+        ) {
+          toast.success(
+            "Block approved"
+          );
+        } else {
+          toast.error(
+            "Block rejected"
+          );
+        }
 
         setComment("");
 
         refreshBlocks();
       } catch (error) {
-        alert(
+        toast.error(
           error.response?.data
             ?.message ||
             "Action failed"
