@@ -21,6 +21,25 @@ const nextStageMap = {
     "Completed",
 };
 
+const getPriorityColor =
+  (complexity) => {
+    switch (
+      complexity
+    ) {
+      case "Critical":
+        return "#ef4444";
+
+      case "Medium":
+        return "#f59e0b";
+
+      case "Simple":
+        return "#22c55e";
+
+      default:
+        return "#64748b";
+    }
+  };
+
 const WorkflowCard = ({
   block,
   refreshBlocks,
@@ -46,92 +65,391 @@ const WorkflowCard = ({
         refreshBlocks();
       } catch (error) {
         alert(
-          error.response.data
-            .message
+          error.response
+            ?.data
+            ?.message ||
+            "Workflow update failed"
         );
       }
     };
 
   return (
     <div
-      className="card"
+      className="workflow-card"
       style={{
-        marginBottom:
-          "15px",
+        position:
+          "relative",
+
+        overflow:
+          "hidden",
       }}
     >
-      <h3>
-        {block.name}
-      </h3>
+      {/* TOP PRIORITY BAR */}
 
-      <p>
-        {
-          block.type
-        }
+      <div
+        style={{
+          position:
+            "absolute",
+
+          top: 0,
+
+          left: 0,
+
+          width: "100%",
+
+          height: "5px",
+
+          background:
+            getPriorityColor(
+              block.complexity
+            ),
+        }}
+      />
+
+      {/* HEADER */}
+
+      <div
+        style={{
+          display: "flex",
+
+          justifyContent:
+            "space-between",
+
+          alignItems:
+            "flex-start",
+
+          marginBottom:
+            "14px",
+        }}
+      >
+        <div>
+          <h3
+            style={{
+              fontSize:
+                "18px",
+
+              fontWeight:
+                "700",
+
+              color:
+                "#f8fafc",
+
+              marginBottom:
+                "6px",
+            }}
+          >
+            {block.name}
+          </h3>
+
+          <p
+            style={{
+              fontSize:
+                "13px",
+
+              color:
+                "#94a3b8",
+            }}
+          >
+            {
+              block.type
+            }
+          </p>
+        </div>
+
+        <div
+          style={{
+            background:
+              `${getPriorityColor(
+                block.complexity
+              )}20`,
+
+            color:
+              getPriorityColor(
+                block.complexity
+              ),
+
+            padding:
+              "6px 12px",
+
+            borderRadius:
+              "999px",
+
+            fontSize:
+              "11px",
+
+            fontWeight:
+              "700",
+
+            border:
+              `1px solid ${getPriorityColor(
+                block.complexity
+              )}40`,
+          }}
+        >
+          {
+            block.complexity
+          }
+        </div>
+      </div>
+
+      {/* DESCRIPTION */}
+
+      <p
+        style={{
+          color:
+            "#cbd5e1",
+
+          fontSize:
+            "14px",
+
+          lineHeight:
+            "1.5",
+
+          marginBottom:
+            "16px",
+        }}
+      >
+        {block.description ||
+          "No description provided"}
       </p>
 
-      <p>
-        Complexity:{" "}
-        {
-          block.complexity
-        }
-      </p>
+      {/* METADATA */}
 
-      <p>
-        Effort:{" "}
-        {
-          block.estimatedEffort
-        }
-      </p>
+      <div
+        style={{
+          display: "flex",
 
-      <p>
-        Engineer:
-        {" "}
-        {block
-          .assignedEngineer
-          ?.name ||
-          "Unassigned"}
-      </p>
+          flexDirection:
+            "column",
+
+          gap: "10px",
+
+          marginBottom:
+            "18px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+
+            justifyContent:
+              "space-between",
+          }}
+        >
+          <span
+            style={{
+              color:
+                "#94a3b8",
+            }}
+          >
+            Effort
+          </span>
+
+          <span
+            style={{
+              fontWeight:
+                "600",
+
+              color:
+                "#f8fafc",
+            }}
+          >
+            {
+              block.estimatedEffort
+            }{" "}
+            hrs
+          </span>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+
+            justifyContent:
+              "space-between",
+          }}
+        >
+          <span
+            style={{
+              color:
+                "#94a3b8",
+            }}
+          >
+            Engineer
+          </span>
+
+          <span
+            style={{
+              fontWeight:
+                "600",
+
+              color:
+                "#e2e8f0",
+            }}
+          >
+            {block
+              .assignedEngineer
+              ?.name ||
+              "Unassigned"}
+          </span>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+
+            justifyContent:
+              "space-between",
+          }}
+        >
+          <span
+            style={{
+              color:
+                "#94a3b8",
+            }}
+          >
+            Tech Node
+          </span>
+
+          <span
+            style={{
+              fontWeight:
+                "600",
+
+              color:
+                "#e2e8f0",
+            }}
+          >
+            {block.techNode ||
+              "N/A"}
+          </span>
+        </div>
+      </div>
+
+      {/* MANAGER FEEDBACK */}
+
+      {block.rejectionComment && (
+        <div
+          style={{
+            marginTop:
+              "14px",
+
+            marginBottom:
+              "16px",
+
+            padding:
+              "12px",
+
+            borderRadius:
+              "12px",
+
+            background:
+              "rgba(245,158,11,0.08)",
+
+            border:
+              "1px solid rgba(245,158,11,0.25)",
+          }}
+        >
+          <p
+            style={{
+              fontSize:
+                "12px",
+
+              color:
+                "#f59e0b",
+
+              marginBottom:
+                "6px",
+
+              fontWeight:
+                "700",
+            }}
+          >
+            Manager Feedback
+          </p>
+
+          <p
+            style={{
+              fontSize:
+                "13px",
+
+              color:
+                "#e2e8f0",
+
+              lineHeight:
+                "1.5",
+            }}
+          >
+            {
+              block.rejectionComment
+            }
+          </p>
+        </div>
+      )}
+
+      {/* ASSIGN ENGINEER */}
 
       {isManager &&
         !block.assignedEngineer && (
-          <AssignEngineer
-            blockId={
-              block._id
-            }
-            refreshBlocks={
-              refreshBlocks
-            }
-          />
+          <div
+            style={{
+              marginTop:
+                "14px",
+            }}
+          >
+            <AssignEngineer
+              blockId={
+                block._id
+              }
+              refreshBlocks={
+                refreshBlocks
+              }
+            />
+          </div>
         )}
+
+      {/* ENGINEER ACTION */}
 
       {isEngineer &&
         block.status !==
-          "Completed" && (
+          "Completed" &&
+        block.status !==
+          "Review" && (
           <button
             onClick={
               handleAdvance
             }
-            style={{
-              marginTop:
-                "10px",
-            }}
+            className="workflow-btn"
           >
-            Move Forward
+            Move to{" "}
+            {
+              nextStageMap[
+                block.status
+              ]
+            }
           </button>
         )}
+
+      {/* APPROVAL PANEL */}
 
       {isManager &&
         block.status ===
           "Review" && (
-          <ApprovalPanel
-            block={
-              block
-            }
-            refreshBlocks={
-              refreshBlocks
-            }
-          />
+          <div
+            style={{
+              marginTop:
+                "18px",
+            }}
+          >
+            <ApprovalPanel
+              block={
+                block
+              }
+              refreshBlocks={
+                refreshBlocks
+              }
+            />
+          </div>
         )}
     </div>
   );

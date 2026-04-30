@@ -1,115 +1,336 @@
-const getStatusColor = (
+const getStatusClass = (
   status
 ) => {
   switch (status) {
     case "Completed":
-      return "#22c55e";
+      return "status-completed";
 
     case "Review":
-      return "#f59e0b";
+      return "status-review";
 
     case "DRC":
-      return "#3b82f6";
+      return "status-drc";
 
     case "LVS":
-      return "#8b5cf6";
+      return "status-lvs";
+
+    case "In Progress":
+      return "status-progress";
 
     default:
-      return "#64748b";
+      return "status-default";
   }
 };
+
+const getComplexityClass =
+  (complexity) => {
+    switch (
+      complexity
+    ) {
+      case "Critical":
+        return "complexity-critical";
+
+      case "Medium":
+        return "complexity-medium";
+
+      case "Simple":
+        return "complexity-simple";
+
+      default:
+        return "";
+    }
+  };
 
 const BlockTable = ({
   blocks,
 }) => {
   return (
-    <div className="card">
-      <table
-        style={{
-          width: "100%",
+    <div className="table-container">
+      <div className="table-responsive">
+        <table className="modern-table">
+          <thead>
+            <tr>
+              <th>
+                Block
+              </th>
 
-          borderCollapse:
-            "collapse",
-        }}
-      >
-        <thead>
-          <tr>
-            <th>Name</th>
+              <th>
+                Workflow
+                Status
+              </th>
 
-            <th>Status</th>
+              <th>
+                Complexity
+              </th>
 
-            <th>
-              Complexity
-            </th>
+              <th>
+                Effort
+              </th>
 
-            <th>
-              Effort
-            </th>
+              <th>
+                Engineer
+              </th>
 
-            <th>
-              Engineer
-            </th>
-          </tr>
-        </thead>
+              <th>
+                Tech Node
+              </th>
+            </tr>
+          </thead>
 
-        <tbody>
-          {blocks.map(
-            (block) => (
-              <tr
-                key={
-                  block._id
-                }
-              >
-                <td>
-                  {
-                    block.name
-                  }
-                </td>
-
-                <td>
-                  <span
-                    style={{
-                      background:
-                        getStatusColor(
-                          block.status
-                        ),
-
-                      padding:
-                        "5px 10px",
-
-                      borderRadius:
-                        "20px",
-                    }}
-                  >
-                    {
-                      block.status
+          <tbody>
+            {blocks.length >
+            0 ? (
+              blocks.map(
+                (block) => (
+                  <tr
+                    key={
+                      block._id
                     }
-                  </span>
-                </td>
+                  >
+                    {/* BLOCK INFO */}
 
-                <td>
-                  {
-                    block.complexity
-                  }
-                </td>
+                    <td
+                      style={{
+                        minWidth:
+                          "280px",
+                      }}
+                    >
+                      <div
+                        style={{
+                          display:
+                            "flex",
 
-                <td>
-                  {
-                    block.estimatedEffort
-                  }
-                </td>
+                          flexDirection:
+                            "column",
 
-                <td>
-                  {block
-                    .assignedEngineer
-                    ?.name ||
-                    "Unassigned"}
+                          gap: "6px",
+                        }}
+                      >
+                        <span
+                          style={{
+                            fontWeight:
+                              "700",
+
+                            fontSize:
+                              "15px",
+
+                            color:
+                              "#f8fafc",
+                          }}
+                        >
+                          {
+                            block.name
+                          }
+                        </span>
+
+                        <span
+                          style={{
+                            color:
+                              "#94a3b8",
+
+                            fontSize:
+                              "13px",
+
+                            lineHeight:
+                              "1.5",
+                          }}
+                        >
+                          {block.description ||
+                            "No description available"}
+                        </span>
+
+                        <span
+                          style={{
+                            color:
+                              "#64748b",
+
+                            fontSize:
+                              "12px",
+                          }}
+                        >
+                          {
+                            block.type
+                          }
+                        </span>
+                      </div>
+                    </td>
+
+                    {/* STATUS */}
+
+                    <td>
+                      <span
+                        className={`status-badge ${getStatusClass(
+                          block.status
+                        )}`}
+                      >
+                        {
+                          block.status
+                        }
+                      </span>
+                    </td>
+
+                    {/* COMPLEXITY */}
+
+                    <td>
+                      <span
+                        className={`complexity-badge ${getComplexityClass(
+                          block.complexity
+                        )}`}
+                      >
+                        {
+                          block.complexity
+                        }
+                      </span>
+                    </td>
+
+                    {/* EFFORT */}
+
+                    <td>
+                      <div
+                        style={{
+                          display:
+                            "flex",
+
+                          flexDirection:
+                            "column",
+
+                          gap: "4px",
+                        }}
+                      >
+                        <span
+                          style={{
+                            fontWeight:
+                              "700",
+
+                            color:
+                              "#f8fafc",
+                          }}
+                        >
+                          {
+                            block.estimatedEffort
+                          }{" "}
+                          hrs
+                        </span>
+
+                        <span
+                          style={{
+                            fontSize:
+                              "12px",
+
+                            color:
+                              "#64748b",
+                          }}
+                        >
+                          Estimated
+                          workload
+                        </span>
+                      </div>
+                    </td>
+
+                    {/* ENGINEER */}
+
+                    <td>
+                      <div
+                        style={{
+                          display:
+                            "flex",
+
+                          flexDirection:
+                            "column",
+
+                          gap: "4px",
+                        }}
+                      >
+                        <span
+                          style={{
+                            fontWeight:
+                              "600",
+
+                            color:
+                              "#e2e8f0",
+                          }}
+                        >
+                          {block
+                            .assignedEngineer
+                            ?.name ||
+                            "Unassigned"}
+                        </span>
+
+                        <span
+                          style={{
+                            fontSize:
+                              "12px",
+
+                            color:
+                              block.assignedEngineer
+                                ? "#22c55e"
+                                : "#ef4444",
+                          }}
+                        >
+                          {block.assignedEngineer
+                            ? "Assigned"
+                            : "Pending Assignment"}
+                        </span>
+                      </div>
+                    </td>
+
+                    {/* TECH NODE */}
+
+                    <td>
+                      <span
+                        style={{
+                          padding:
+                            "8px 12px",
+
+                          borderRadius:
+                            "10px",
+
+                          background:
+                            "rgba(59,130,246,0.12)",
+
+                          color:
+                            "#60a5fa",
+
+                          fontSize:
+                            "13px",
+
+                          fontWeight:
+                            "600",
+                        }}
+                      >
+                        {block.techNode ||
+                          "N/A"}
+                      </span>
+                    </td>
+                  </tr>
+                )
+              )
+            ) : (
+              <tr>
+                <td
+                  colSpan="6"
+                  style={{
+                    textAlign:
+                      "center",
+
+                    padding:
+                      "60px 20px",
+
+                    color:
+                      "#94a3b8",
+
+                    fontSize:
+                      "15px",
+                  }}
+                >
+                  No workflow
+                  blocks found
                 </td>
               </tr>
-            )
-          )}
-        </tbody>
-      </table>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };

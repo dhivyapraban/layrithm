@@ -10,52 +10,69 @@ const KanbanColumn = ({
   return (
     <div
       style={{
-        background:
-          "#1e293b",
-
-        padding: "15px",
-
-        borderRadius:
-          "12px",
-
-        minWidth: "300px",
-
-        minHeight:
-          "500px",
-
-        border:
-          "1px solid #334155",
+        display: "flex",
+        flexDirection: "column",
+        gap: "16px",
+        minHeight: "120px",
       }}
     >
-      <h3
-        style={{
-          marginBottom:
-            "20px",
-        }}
-      >
-        {title}
-      </h3>
-
-      {blocks.map(
-        (block) => (
+      {blocks.length > 0 ? (
+        blocks.map((block) => (
           <WorkflowCard
-            key={
-              block._id
-            }
-            block={
-              block
-            }
-            refreshBlocks={
-              refreshBlocks
-            }
-            isEngineer={
-              isEngineer
-            }
-            isManager={
-              isManager
-            }
+            key={block._id}
+            block={block}
+            refreshBlocks={refreshBlocks}
+            isEngineer={isEngineer}
+            isManager={isManager}
           />
-        )
+        ))
+      ) : (
+        <div
+          style={{
+            border:
+              "1px dashed rgba(148, 163, 184, 0.15)",
+
+            borderRadius: "18px",
+
+            padding: "40px 20px",
+
+            textAlign: "center",
+
+            background:
+              "rgba(15, 23, 42, 0.35)",
+
+            color: "#64748b",
+
+            minHeight: "180px",
+
+            display: "flex",
+
+            flexDirection: "column",
+
+            justifyContent: "center",
+
+            alignItems: "center",
+          }}
+        >
+          <div
+            style={{
+              fontSize: "36px",
+              marginBottom: "12px",
+            }}
+          >
+            📂
+          </div>
+
+          <p
+            style={{
+              color: "#94a3b8",
+              fontWeight: "500",
+              fontSize: "14px",
+            }}
+          >
+            No blocks in {title}
+          </p>
+        </div>
       )}
     </div>
   );

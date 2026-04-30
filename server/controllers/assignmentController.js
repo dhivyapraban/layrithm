@@ -15,14 +15,7 @@ exports.assignEngineer = async (req, res) => {
       });
     }
 
-    // capacity check
-    if (
-      engineer.currentLoad >= engineer.maxCapacity
-    ) {
-      return res.status(400).json({
-        message: "Engineer at full capacity",
-      });
-    }
+    // fetch block BEFORE capacity check
 
     const block = await Block.findById(blockId);
 
@@ -32,22 +25,47 @@ exports.assignEngineer = async (req, res) => {
       });
     }
 
-    block.assignedEngineer = engineerId;
+    // capacity check
+
+    if (
+      engineer.currentLoad +
+        block.estimatedEffort >
+      engineer.maxCapacity
+    ) {
+      return res.status(400).json({
+        message:
+          "Engineer at full capacity",
+      });
+    }
+
+    // assign engineer
+
+    block.assignedEngineer =
+      engineerId;
 
     await block.save();
 
-    engineer.currentLoad += block.estimatedEffort;
+    // update engineer workload
+
+    engineer.currentLoad +=
+      block.estimatedEffort;
 
     await engineer.save();
 
-    const assignment = await Assignment.create({
-      block: blockId,
-      engineer: engineerId,
-      assignedBy: req.user._id,
-    });
+    // create assignment record
+
+    const assignment =
+      await Assignment.create({
+        block: blockId,
+        engineer: engineerId,
+        assignedBy:
+          req.user._id,
+      });
 
     res.status(200).json({
-      message: "Engineer assigned",
+      message:
+        "Engineer assigned",
+
       assignment,
     });
   } catch (error) {

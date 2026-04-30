@@ -8,6 +8,11 @@ const Navbar = () => {
   const { user } =
     useContext(AuthContext);
 
+  const handleLogout = () => {
+    window.location.href =
+      "http://localhost:5000/api/auth/logout";
+  };
+
   return (
     <div
       style={{
@@ -26,6 +31,8 @@ const Navbar = () => {
           "1px solid #334155",
       }}
     >
+      {/* LEFT SECTION */}
+
       <div>
         <h2>
           ⚡ EPIC Workflow
@@ -42,35 +49,48 @@ const Navbar = () => {
         </p>
       </div>
 
-      <div>
-        <h3>
-          {user?.name}
-        </h3>
+      {/* RIGHT SECTION */}
 
-        <p
+      <div
+        style={{
+          display: "flex",
+
+          alignItems: "center",
+
+          gap: "20px",
+        }}
+      >
+        <div>
+          <h3>
+            {user?.name}
+          </h3>
+
+          <p
+            style={{
+              color:
+                "#94a3b8",
+            }}
+          >
+            {
+              user?.role
+            }
+          </p>
+        </div>
+
+        <button
+          onClick={
+            handleLogout
+          }
           style={{
-            color:
-              "#94a3b8",
+            background:
+              "#dc2626",
           }}
         >
-          {
-            user?.role
-          }
-        </p>
+          Logout
+        </button>
       </div>
     </div>
   );
 };
-
-const handleLogout = () => {
-  window.location.href =
-    "http://localhost:5000/api/auth/logout";
-};
-
-<button
-  onClick={handleLogout}
->
-  Logout
-</button>
 
 export default Navbar;

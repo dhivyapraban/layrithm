@@ -11,9 +11,17 @@ const router = express.Router();
 // google login
 router.get(
   "/google",
-  passport.authenticate("google", {
-    scope: ["profile", "email"],
-  })
+  passport.authenticate(
+    "google",
+    {
+      scope: [
+        "profile",
+        "email",
+      ],
+
+      prompt: "select_account",
+    }
+  )
 );
 
 // callback

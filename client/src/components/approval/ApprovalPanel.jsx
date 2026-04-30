@@ -29,11 +29,14 @@ const ApprovalPanel = ({
           `Block ${action}d`
         );
 
+        setComment("");
+
         refreshBlocks();
       } catch (error) {
         alert(
-          error.response.data
-            .message
+          error.response?.data
+            ?.message ||
+            "Action failed"
         );
       }
     };
@@ -43,25 +46,107 @@ const ApprovalPanel = ({
       style={{
         marginTop:
           "10px",
+
+        display:
+          "flex",
+
+        flexDirection:
+          "column",
+
+        gap: "14px",
       }}
     >
+      {/* COMMENT BOX */}
+
       <textarea
-        placeholder="Comment"
+        placeholder="Add review comment for engineer..."
         value={comment}
         onChange={(e) =>
           setComment(
             e.target.value
           )
         }
+        style={{
+          minHeight:
+            "90px",
+
+          resize:
+            "vertical",
+
+          background:
+            "#0f172a",
+
+          border:
+            "1px solid #334155",
+
+          borderRadius:
+            "14px",
+
+          padding:
+            "14px",
+
+          color:
+            "#f8fafc",
+
+          fontSize:
+            "14px",
+
+          outline:
+            "none",
+
+          transition:
+            "0.2s ease",
+        }}
       />
 
-      <div>
+      {/* ACTION BUTTONS */}
+
+      <div
+        style={{
+          display:
+            "flex",
+
+          gap: "12px",
+
+          width: "100%",
+        }}
+      >
         <button
           onClick={() =>
             handleAction(
               "approve"
             )
           }
+          style={{
+            flex: 1,
+
+            background:
+              "linear-gradient(135deg, #22c55e, #16a34a)",
+
+            color:
+              "white",
+
+            border:
+              "none",
+
+            padding:
+              "12px 16px",
+
+            borderRadius:
+              "12px",
+
+            fontWeight:
+              "700",
+
+            fontSize:
+              "14px",
+
+            cursor:
+              "pointer",
+
+            transition:
+              "0.2s ease",
+          }}
         >
           Approve
         </button>
@@ -72,6 +157,36 @@ const ApprovalPanel = ({
               "reject"
             )
           }
+          style={{
+            flex: 1,
+
+            background:
+              "linear-gradient(135deg, #ef4444, #dc2626)",
+
+            color:
+              "white",
+
+            border:
+              "none",
+
+            padding:
+              "12px 16px",
+
+            borderRadius:
+              "12px",
+
+            fontWeight:
+              "700",
+
+            fontSize:
+              "14px",
+
+            cursor:
+              "pointer",
+
+            transition:
+              "0.2s ease",
+          }}
         >
           Reject
         </button>

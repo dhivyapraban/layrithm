@@ -16,8 +16,13 @@ exports.getCurrentUser = async (req, res) => {
 
 exports.logoutUser = (req, res) => {
   req.logout(() => {
-    res.status(200).json({
-      message: "Logged out successfully",
+    req.session.destroy(() => {
+
+      res.clearCookie("connect.sid");
+
+      res.redirect(
+        "http://localhost:5173"
+      );
     });
   });
 };
