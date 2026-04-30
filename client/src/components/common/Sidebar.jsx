@@ -5,6 +5,7 @@ import {
   Users,
   BarChart3,
   LogOut,
+  ShieldCheck,
 } from "lucide-react";
 
 const navItems = [
@@ -36,6 +37,14 @@ const navItems = [
     name: "Analytics",
     icon: BarChart3,
     target: "analytics-section",
+  },
+
+  /* NEW AUDIT TRAIL ITEM */
+
+  {
+    name: "Audit Trail",
+    icon: ShieldCheck,
+    target: "audit-section",
   },
 ];
 
@@ -197,6 +206,40 @@ const Sidebar = () => {
 
                     textAlign:
                       "left",
+
+                    padding:
+                      "12px 14px",
+
+                    borderRadius:
+                      "14px",
+
+                    transition:
+                      "all 0.25s ease",
+
+                    color:
+                      "#cbd5e1",
+                  }}
+
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background =
+                      "rgba(59,130,246,0.12)";
+
+                    e.currentTarget.style.color =
+                      "#ffffff";
+
+                    e.currentTarget.style.transform =
+                      "translateX(4px)";
+                  }}
+
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background =
+                      "transparent";
+
+                    e.currentTarget.style.color =
+                      "#cbd5e1";
+
+                    e.currentTarget.style.transform =
+                      "translateX(0px)";
                   }}
                 >
                   <div
@@ -219,7 +262,15 @@ const Sidebar = () => {
                       }
                     />
 
-                    <span>
+                    <span
+                      style={{
+                        fontWeight:
+                          "600",
+
+                        fontSize:
+                          "15px",
+                      }}
+                    >
                       {
                         item.name
                       }

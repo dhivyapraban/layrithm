@@ -27,6 +27,8 @@ import BlockTable from "../components/blocks/BlockTable";
 
 import KanbanBoard from "../components/workflow/KanbanBoard";
 
+import ActivityPanel from "../components/activity/ActivityPanel";
+
 const Dashboard = () => {
   const { user } =
     useContext(AuthContext);
@@ -612,6 +614,145 @@ const Dashboard = () => {
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+)}
+
+{/* ACTIVITY LOGS */}
+
+{user.role === "manager" && (
+  <div
+    id="audit-section"
+    style={{
+      marginBottom: "48px",
+    }}
+  >
+    {/* HEADER */}
+
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        flexWrap: "wrap",
+        gap: "16px",
+        marginBottom: "22px",
+      }}
+    >
+      <div>
+        <h2
+          style={{
+            fontSize: "30px",
+            fontWeight: "800",
+            marginBottom: "8px",
+            color: "#ffffff",
+          }}
+        >
+          Workflow Audit Trail
+        </h2>
+
+        <p
+          style={{
+            color: "#94a3b8",
+            fontSize: "15px",
+          }}
+        >
+          Real-time activity tracking and workflow traceability across the
+          LAYRITHM platform
+        </p>
+      </div>
+
+      {/* LIVE BADGE */}
+
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "10px",
+          padding: "10px 18px",
+          borderRadius: "999px",
+          background: "rgba(34,197,94,0.12)",
+          border: "1px solid rgba(34,197,94,0.25)",
+          color: "#4ade80",
+          fontWeight: "700",
+          fontSize: "14px",
+        }}
+      >
+        <div
+          style={{
+            width: "10px",
+            height: "10px",
+            borderRadius: "50%",
+            background: "#22c55e",
+            boxShadow: "0 0 10px #22c55e",
+          }}
+        />
+
+        LIVE TRACEABILITY
+      </div>
+    </div>
+
+    {/* PANEL */}
+
+    <div
+      style={{
+        background:
+          "linear-gradient(145deg, #172033, #111827)",
+
+        border:
+          "1px solid rgba(148,163,184,0.12)",
+
+        borderRadius: "28px",
+
+        padding: "28px",
+
+        boxShadow:
+          "0 20px 50px rgba(0,0,0,0.35)",
+
+        position: "relative",
+
+        overflow: "hidden",
+      }}
+    >
+      {/* TOP GLOW */}
+
+      <div
+        style={{
+          position: "absolute",
+          top: "-80px",
+          right: "-80px",
+          width: "220px",
+          height: "220px",
+          background:
+            "radial-gradient(circle, rgba(59,130,246,0.18), transparent 70%)",
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* TIMELINE */}
+
+      <div
+        style={{
+          position: "absolute",
+          top: "90px",
+          left: "42px",
+          width: "2px",
+          height: "calc(100% - 120px)",
+          background:
+            "linear-gradient(to bottom, rgba(59,130,246,0.5), transparent)",
+        }}
+      />
+
+      {/* CONTENT */}
+
+      <div
+        style={{
+          position: "relative",
+          zIndex: 2,
+        }}
+      >
+        <ActivityPanel />
       </div>
     </div>
   </div>

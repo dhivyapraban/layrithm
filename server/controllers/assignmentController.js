@@ -1,76 +1,123 @@
 const Assignment = require("../models/Assignment");
+
 const Block = require("../models/Block");
+
 const User = require("../models/User");
 
+const ActivityLog = require("../models/ActivityLog");
+
 // assign engineer
-exports.assignEngineer = async (req, res) => {
-  try {
-    const { blockId, engineerId } = req.body;
 
-    const engineer = await User.findById(engineerId);
+exports.assignEngineer =
+  async (req, res) => {
+    try {
+      const {
+        blockId,
+        engineerId,
+      } = req.body;
 
-    if (!engineer) {
-      return res.status(404).json({
-        message: "Engineer not found",
-      });
-    }
+      const engineer =
+        await User.findById(
+          engineerId
+        );
 
-    // fetch block BEFORE capacity check
+      if (!engineer) {
+        return res
+          .status(404)
+          .json({
+            message:
+              "Engineer not found",
+          });
+      }
 
-    const block = await Block.findById(blockId);
+      // fetch block BEFORE capacity check
 
-    if (!block) {
-      return res.status(404).json({
-        message: "Block not found",
-      });
-    }
+      const block =
+        await Block.findById(
+          blockId
+        );
 
-    // capacity check
+      if (!block) {
+        return res
+          .status(404)
+          .json({
+            message:
+              "Block not found",
+          });
+      }
 
-    if (
-      engineer.currentLoad +
-        block.estimatedEffort >
-      engineer.maxCapacity
-    ) {
-      return res.status(400).json({
+      // capacity check
+
+      if (
+        engineer.currentLoad +
+          block.estimatedEffort >
+        engineer.maxCapacity
+      ) {
+        return res
+          .status(400)
+          .json({
+            message:
+              "Engineer at full capacity",
+          });
+      }
+
+      // assign engineer
+
+      block.assignedEngineer =
+        engineerId;
+
+      await block.save();
+
+      // update engineer workload
+
+      engineer.currentLoad +=
+        block.estimatedEffort;
+
+      await engineer.save();
+
+      // create assignment record
+
+      const assignment =
+        await Assignment.create(
+          {
+            block:
+              blockId,
+
+            engineer:
+              engineerId,
+
+            assignedBy:
+              req.user._id,
+          }
+        );
+
+      // ACTIVITY LOG
+
+      await ActivityLog.create(
+        {
+          action:
+            "ASSIGN_ENGINEER",
+
+          block:
+            block._id,
+
+          user:
+            req.user._id,
+
+          details: `${req.user.name} assigned ${block.name} to ${engineer.name}`,
+        }
+      );
+
+      res.status(200).json({
         message:
-          "Engineer at full capacity",
+          "Engineer assigned",
+
+        assignment,
+      });
+    } catch (error) {
+      res.status(500).json({
+        message:
+          error.message,
       });
     }
-
-    // assign engineer
-
-    block.assignedEngineer =
-      engineerId;
-
-    await block.save();
-
-    // update engineer workload
-
-    engineer.currentLoad +=
-      block.estimatedEffort;
-
-    await engineer.save();
-
-    // create assignment record
-
-    const assignment =
-      await Assignment.create({
-        block: blockId,
-        engineer: engineerId,
-        assignedBy:
-          req.user._id,
-      });
-
-    res.status(200).json({
-      message:
-        "Engineer assigned",
-
-      assignment,
-    });
-  } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
-  }
-};
+  };
