@@ -105,6 +105,22 @@ const Dashboard = () => {
         )
     );
 
+    const getLoadColor = (
+  utilization
+) => {
+  if (
+    utilization >= 90
+  )
+    return "#ef4444";
+
+  if (
+    utilization >= 75
+  )
+    return "#f59e0b";
+
+  return "#22c55e";
+};
+
   return (
     <DashboardLayout>
       <div className="page-content">
@@ -615,6 +631,411 @@ const Dashboard = () => {
           </div>
         </div>
       </div>
+    </div>
+  </div>
+)}
+
+{/* ENGINEER WORKLOAD VISUALIZATION */}
+
+{user.role === "manager" && (
+  <div
+    id="engineers-workload-section"
+    style={{
+      marginBottom: "48px",
+    }}
+  >
+    {/* HEADER */}
+
+    <div
+      style={{
+        display: "flex",
+        justifyContent:
+          "space-between",
+        alignItems: "center",
+        flexWrap: "wrap",
+        gap: "16px",
+        marginBottom: "24px",
+      }}
+    >
+      <div>
+        <h2
+          style={{
+            fontSize: "30px",
+            fontWeight: "800",
+            marginBottom: "8px",
+            color: "#ffffff",
+          }}
+        >
+          Engineer Workload Visualization
+        </h2>
+
+        <p
+          style={{
+            color: "#94a3b8",
+            fontSize: "15px",
+          }}
+        >
+          Monitor engineer capacity,
+          workload utilization, and
+          available bandwidth in
+          real-time
+        </p>
+      </div>
+
+      <div
+        style={{
+          padding: "10px 18px",
+          borderRadius: "999px",
+          background:
+            "rgba(59,130,246,0.12)",
+          border:
+            "1px solid rgba(59,130,246,0.25)",
+          color: "#60a5fa",
+          fontWeight: "700",
+          fontSize: "14px",
+        }}
+      >
+        Smart Workforce Insights
+      </div>
+    </div>
+
+    {/* CARDS */}
+
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns:
+          "repeat(auto-fit, minmax(320px, 1fr))",
+        gap: "24px",
+      }}
+    >
+      {stats?.engineerWorkloads?.map(
+        (engineer) => (
+          <div
+            key={engineer._id}
+            style={{
+              background:
+                "linear-gradient(145deg, #172033, #111827)",
+
+              border:
+                "1px solid rgba(148,163,184,0.12)",
+
+              borderRadius:
+                "28px",
+
+              padding: "26px",
+
+              boxShadow:
+                "0 20px 50px rgba(0,0,0,0.30)",
+            }}
+          >
+            {/* TOP */}
+
+            <div
+              style={{
+                display: "flex",
+                justifyContent:
+                  "space-between",
+                alignItems:
+                  "center",
+                marginBottom:
+                  "22px",
+              }}
+            >
+              <div>
+                <h3
+                  style={{
+                    fontSize:
+                      "22px",
+
+                    fontWeight:
+                      "700",
+
+                    color:
+                      "#ffffff",
+
+                    marginBottom:
+                      "6px",
+                  }}
+                >
+                  {engineer.name}
+                </h3>
+
+                <p
+                  style={{
+                    color:
+                      "#94a3b8",
+
+                    fontSize:
+                      "13px",
+                  }}
+                >
+                  Engineering Resource
+                </p>
+              </div>
+
+              <div
+                style={{
+                  padding:
+                    "8px 14px",
+
+                  borderRadius:
+                    "999px",
+
+                  background: `${getLoadColor(
+                    engineer.utilization
+                  )}20`,
+
+                  border: `1px solid ${getLoadColor(
+                    engineer.utilization
+                  )}40`,
+
+                  color:
+                    getLoadColor(
+                      engineer.utilization
+                    ),
+
+                  fontWeight:
+                    "700",
+
+                  fontSize:
+                    "12px",
+                }}
+              >
+                {
+                  engineer.workloadStatus
+                }
+              </div>
+            </div>
+
+            {/* UTILIZATION BAR */}
+
+            <div
+              style={{
+                marginBottom:
+                  "24px",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent:
+                    "space-between",
+                  marginBottom:
+                    "10px",
+                }}
+              >
+                <span
+                  style={{
+                    color:
+                      "#cbd5e1",
+
+                    fontSize:
+                      "14px",
+                  }}
+                >
+                  Capacity Utilization
+                </span>
+
+                <span
+                  style={{
+                    color:
+                      getLoadColor(
+                        engineer.utilization
+                      ),
+
+                    fontWeight:
+                      "700",
+                  }}
+                >
+                  {
+                    engineer.utilization
+                  }
+                  %
+                </span>
+              </div>
+
+              <div
+                style={{
+                  width: "100%",
+                  height: "14px",
+                  background:
+                    "#1e293b",
+                  borderRadius:
+                    "999px",
+                  overflow:
+                    "hidden",
+                }}
+              >
+                <div
+                  style={{
+                    width: `${engineer.utilization}%`,
+                    height: "100%",
+
+                    background: `linear-gradient(90deg, ${getLoadColor(
+                      engineer.utilization
+                    )}, ${getLoadColor(
+                      engineer.utilization
+                    )}cc)`,
+
+                    transition:
+                      "0.4s ease",
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* STATS */}
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns:
+                  "1fr 1fr 1fr",
+                gap: "14px",
+              }}
+            >
+              {/* USED */}
+
+              <div
+                style={{
+                  background:
+                    "rgba(239,68,68,0.1)",
+
+                  border:
+                    "1px solid rgba(239,68,68,0.2)",
+
+                  borderRadius:
+                    "18px",
+
+                  padding: "16px",
+                }}
+              >
+                <div
+                  style={{
+                    color:
+                      "#fca5a5",
+
+                    fontSize:
+                      "12px",
+
+                    marginBottom:
+                      "8px",
+                  }}
+                >
+                  Used
+                </div>
+
+                <div
+                  style={{
+                    fontSize:
+                      "28px",
+
+                    fontWeight:
+                      "800",
+                  }}
+                >
+                  {
+                    engineer.currentLoad
+                  }h
+                </div>
+              </div>
+
+              {/* AVAILABLE */}
+
+              <div
+                style={{
+                  background:
+                    "rgba(34,197,94,0.1)",
+
+                  border:
+                    "1px solid rgba(34,197,94,0.2)",
+
+                  borderRadius:
+                    "18px",
+
+                  padding: "16px",
+                }}
+              >
+                <div
+                  style={{
+                    color:
+                      "#86efac",
+
+                    fontSize:
+                      "12px",
+
+                    marginBottom:
+                      "8px",
+                  }}
+                >
+                  Available
+                </div>
+
+                <div
+                  style={{
+                    fontSize:
+                      "28px",
+
+                    fontWeight:
+                      "800",
+                  }}
+                >
+                  {
+                    engineer.availableCapacity
+                  }h
+                </div>
+              </div>
+
+              {/* CAPACITY */}
+
+              <div
+                style={{
+                  background:
+                    "rgba(59,130,246,0.1)",
+
+                  border:
+                    "1px solid rgba(59,130,246,0.2)",
+
+                  borderRadius:
+                    "18px",
+
+                  padding: "16px",
+                }}
+              >
+                <div
+                  style={{
+                    color:
+                      "#93c5fd",
+
+                    fontSize:
+                      "12px",
+
+                    marginBottom:
+                      "8px",
+                  }}
+                >
+                  Capacity
+                </div>
+
+                <div
+                  style={{
+                    fontSize:
+                      "28px",
+
+                    fontWeight:
+                      "800",
+                  }}
+                >
+                  {
+                    engineer.maxCapacity
+                  }h
+                </div>
+              </div>
+            </div>
+          </div>
+        )
+      )}
     </div>
   </div>
 )}

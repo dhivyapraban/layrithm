@@ -19,3 +19,18 @@ export const getEngineerDashboard =
 
     return res.data;
   };
+
+/* NEW: ENGINEER WORKLOAD DATA */
+
+export const getEngineerWorkloads =
+  async () => {
+    const res =
+      await API.get(
+        "/dashboard/manager"
+      );
+
+    return (
+      res.data
+        .engineerWorkloads || []
+    );
+  };

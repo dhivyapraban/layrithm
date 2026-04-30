@@ -39,7 +39,16 @@ const navItems = [
     target: "analytics-section",
   },
 
-  /* NEW AUDIT TRAIL ITEM */
+  /* NEW WORKLOAD SECTION */
+
+  {
+    name: "Workloads",
+    icon: BarChart3,
+    target:
+      "engineers-workload-section",
+  },
+
+  /* AUDIT TRAIL */
 
   {
     name: "Audit Trail",

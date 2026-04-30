@@ -23,7 +23,10 @@ router.get(
 router.get(
   "/engineer",
   protect,
-  authorizeRoles("engineer", "manager"),
+  authorizeRoles(
+    "engineer",
+    "manager"
+  ),
   getEngineerDashboard
 );
 
