@@ -78,7 +78,8 @@ exports.reviewBlock =
         action ===
         "approve"
       ) {
-        await ActivityLog.create(
+        const activity =
+          await ActivityLog.create(
           {
             action:
               "BLOCK_APPROVED",
@@ -92,6 +93,13 @@ exports.reviewBlock =
             details: `${req.user.name} approved ${block.name}`,
           }
         );
+
+        try {
+          const io = getIo();
+          io.emit("activityUpdated", activity);
+        } catch (err) {
+          console.warn("Socket emit failed:", err.message);
+        }
       }
 
       // ACTIVITY LOG - REJECTED
@@ -100,7 +108,8 @@ exports.reviewBlock =
         action ===
         "reject"
       ) {
-        await ActivityLog.create(
+        const activity =
+          await ActivityLog.create(
           {
             action:
               "BLOCK_REJECTED",
@@ -114,9 +123,16 @@ exports.reviewBlock =
             details: `${req.user.name} rejected ${block.name}. Comment: ${comment}`,
           }
         );
+
+        try {
+          const io = getIo();
+          io.emit("activityUpdated", activity);
+        } catch (err) {
+          console.warn("Socket emit failed:", err.message);
+        }
       }
 
-      // emit realtime update
+      // emit realtime update for block state
       try {
         const io = getIo();
         io.emit("blocksUpdated", block);

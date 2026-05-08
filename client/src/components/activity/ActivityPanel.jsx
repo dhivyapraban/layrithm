@@ -7,6 +7,8 @@ import {
   getActivities,
 } from "../../api/activityApi";
 
+import socket from "../../socket";
+
 const ActivityPanel =
   () => {
     const [
@@ -16,6 +18,24 @@ const ActivityPanel =
 
     useEffect(() => {
       fetchActivities();
+    }, []);
+
+    useEffect(() => {
+      const handleActivityUpdate = () => {
+        fetchActivities();
+      };
+
+      socket.on(
+        "activityUpdated",
+        handleActivityUpdate
+      );
+
+      return () => {
+        socket.off(
+          "activityUpdated",
+          handleActivityUpdate
+        );
+      };
     }, []);
 
     const fetchActivities =

@@ -88,12 +88,35 @@ const Dashboard = () => {
   useEffect(() => {
     if (!user) return;
 
-    const handle = () => fetchBlocks();
+    const handleBlocks = () => {
+      fetchBlocks();
+      fetchDashboard();
+    };
 
-    socket.on("blocksUpdated", handle);
+    const handleActivity = () => {
+      fetchDashboard();
+    };
+
+    socket.on("blocksUpdated", handleBlocks);
+    socket.on("activityUpdated", handleActivity);
+    socket.on("workloadUpdated", ({ engineer }) => {
+      setStats((s) => {
+        if (!s || !s.engineerWorkloads) return s;
+
+        const updated = s.engineerWorkloads.map((e) =>
+          e._id.toString() === engineer._id.toString()
+            ? { ...e, ...engineer }
+            : e
+        );
+
+        return { ...s, engineerWorkloads: updated };
+      });
+    });
 
     return () => {
-      socket.off("blocksUpdated", handle);
+      socket.off("blocksUpdated", handleBlocks);
+      socket.off("activityUpdated", handleActivity);
+      socket.off("workloadUpdated");
     };
   }, [user]);
 

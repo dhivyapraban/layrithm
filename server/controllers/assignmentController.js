@@ -95,7 +95,8 @@ exports.assignEngineer =
 
       // ACTIVITY LOG
 
-      await ActivityLog.create(
+      const activity =
+        await ActivityLog.create(
         {
           action:
             "ASSIGN_ENGINEER",
@@ -110,10 +111,33 @@ exports.assignEngineer =
         }
       );
 
+      try {
+        const io = getIo();
+        io.emit("activityUpdated", activity);
+      } catch (err) {
+        console.warn("Socket emit failed:", err.message);
+      }
+
       // emit realtime update
       try {
         const io = getIo();
         io.emit("blocksUpdated", block);
+        
+        // emit workload update for this engineer
+        try {
+          io.emit("workloadUpdated", {
+            engineer: {
+              _id: engineer._id,
+              name: engineer.name,
+              currentLoad: engineer.currentLoad,
+              maxCapacity: engineer.maxCapacity,
+              availableCapacity:
+                engineer.maxCapacity - engineer.currentLoad,
+            },
+          });
+        } catch (err2) {
+          console.warn("Socket emit failed:", err2.message);
+        }
       } catch (err) {
         console.warn("Socket emit failed:", err.message);
       }

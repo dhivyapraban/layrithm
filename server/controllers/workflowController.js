@@ -108,7 +108,8 @@ exports.updateWorkflowStatus =
 
       // ACTIVITY LOG
 
-      await ActivityLog.create(
+      const activity =
+        await ActivityLog.create(
         {
           action:
             "WORKFLOW_UPDATED",
@@ -122,6 +123,13 @@ exports.updateWorkflowStatus =
           details: `${req.user.name} moved ${block.name} from ${previousStatus} to ${newStatus}`,
         }
       );
+
+      try {
+        const io = getIo();
+        io.emit("activityUpdated", activity);
+      } catch (err) {
+        console.warn("Socket emit failed:", err.message);
+      }
 
       // emit realtime update
       try {
