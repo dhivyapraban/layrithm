@@ -4,6 +4,8 @@ const Block = require("../models/Block");
 
 const ActivityLog = require("../models/ActivityLog");
 
+const { getIo } = require("../socket");
+
 exports.reviewBlock =
   async (req, res) => {
     try {
@@ -112,6 +114,14 @@ exports.reviewBlock =
             details: `${req.user.name} rejected ${block.name}. Comment: ${comment}`,
           }
         );
+      }
+
+      // emit realtime update
+      try {
+        const io = getIo();
+        io.emit("blocksUpdated", block);
+      } catch (err) {
+        console.warn("Socket emit failed:", err.message);
       }
 
       res.status(200).json({

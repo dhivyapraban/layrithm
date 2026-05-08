@@ -51,20 +51,20 @@ app.use(
   })
 );
 
-// session
+// session middleware
 
-app.use(
-  session({
-    secret:
-      process.env
-        .SESSION_SECRET,
+const sessionMiddleware = session({
+  secret:
+    process.env
+      .SESSION_SECRET,
 
-    resave: false,
+  resave: false,
 
-    saveUninitialized:
-      false,
-  })
-);
+  saveUninitialized:
+    false,
+});
+
+app.use(sessionMiddleware);
 
 // passport
 
@@ -128,4 +128,4 @@ app.get("/", (req, res) => {
   );
 });
 
-module.exports = app;
+module.exports = { app, sessionMiddleware };

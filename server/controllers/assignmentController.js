@@ -6,6 +6,8 @@ const User = require("../models/User");
 
 const ActivityLog = require("../models/ActivityLog");
 
+const { getIo } = require("../socket");
+
 // assign engineer
 
 exports.assignEngineer =
@@ -107,6 +109,14 @@ exports.assignEngineer =
           details: `${req.user.name} assigned ${block.name} to ${engineer.name}`,
         }
       );
+
+      // emit realtime update
+      try {
+        const io = getIo();
+        io.emit("blocksUpdated", block);
+      } catch (err) {
+        console.warn("Socket emit failed:", err.message);
+      }
 
       res.status(200).json({
         message:
