@@ -52,32 +52,17 @@ const userSchema = new mongoose.Schema(
 
 /* AUTO CALCULATE WORKLOAD STATUS */
 
-userSchema.pre(
-  "save",
-  function (next) {
-    const usagePercent =
-      (this.currentLoad /
-        this.maxCapacity) *
-      100;
+userSchema.pre("save", function () {
+  const usagePercent = (this.currentLoad / this.maxCapacity) * 100;
 
-    if (
-      usagePercent >= 100
-    ) {
-      this.workloadStatus =
-        "Overloaded";
-    } else if (
-      usagePercent >= 75
-    ) {
-      this.workloadStatus =
-        "Near Capacity";
-    } else {
-      this.workloadStatus =
-        "Balanced";
-    }
-
-    next();
+  if (usagePercent >= 100) {
+    this.workloadStatus = "Overloaded";
+  } else if (usagePercent >= 75) {
+    this.workloadStatus = "Near Capacity";
+  } else {
+    this.workloadStatus = "Balanced";
   }
-);
+});
 
 module.exports = mongoose.model(
   "User",

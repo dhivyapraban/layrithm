@@ -8,6 +8,8 @@ import {
   AuthContext,
 } from "../context/AuthContext";
 
+import socket from "../socket";
+
 import DashboardLayout from "../components/common/DashboardLayout";
 
 import StatusChart from "../components/dashboard/StatusChart";
@@ -81,6 +83,18 @@ const Dashboard = () => {
       fetchDashboard();
       fetchBlocks();
     }
+  }, [user]);
+
+  useEffect(() => {
+    if (!user) return;
+
+    const handle = () => fetchBlocks();
+
+    socket.on("blocksUpdated", handle);
+
+    return () => {
+      socket.off("blocksUpdated", handle);
+    };
   }, [user]);
 
   if (!user) {

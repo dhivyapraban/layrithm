@@ -1,4 +1,5 @@
 import KanbanColumn from "./KanbanColumn";
+import drcIcon from "../../assets/drc_epic.png";
 
 const workflowStages = [
   {
@@ -15,8 +16,9 @@ const workflowStages = [
 
   {
     title: "DRC",
-    icon: "🔍",
+    icon: drcIcon,
     color: "#2563eb",
+    isImage: true,
   },
 
   {
@@ -142,7 +144,19 @@ const KanbanBoard = ({
                         "18px",
                     }}
                   >
-                    {stage.icon}
+                    {stage.isImage ? (
+                      <img
+                        src={stage.icon}
+                        alt={stage.title}
+                        style={{
+                          width: "40px",
+                          height: "40px",
+                          objectFit: "contain",
+                        }}
+                      />
+                    ) : (
+                      stage.icon
+                    )}
                   </div>
 
                   {/* TITLE */}

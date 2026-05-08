@@ -3,6 +3,7 @@ const Block = require("../models/Block");
 const Workflow = require("../models/Workflow");
 
 const ActivityLog = require("../models/ActivityLog");
+const { getIo } = require("../socket");
 
 const allowedTransitions = {
   "Not Started":
@@ -121,6 +122,14 @@ exports.updateWorkflowStatus =
           details: `${req.user.name} moved ${block.name} from ${previousStatus} to ${newStatus}`,
         }
       );
+
+      // emit realtime update
+      try {
+        const io = getIo();
+        io.emit("blocksUpdated", block);
+      } catch (err) {
+        console.warn("Socket emit failed:", err.message);
+      }
 
       res.status(200).json({
         message:

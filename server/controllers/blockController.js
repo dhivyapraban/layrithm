@@ -1,5 +1,6 @@
 const Block = require("../models/Block");
 const Workflow = require("../models/Workflow");
+const { getIo } = require("../socket");
 
 const calculateEffort = require("../services/effortService");
 
@@ -44,6 +45,15 @@ exports.createBlock = async (req, res) => {
         },
       ],
     });
+
+    // emit realtime update
+    try {
+      const io = getIo();
+      io.emit("blocksUpdated", block);
+    } catch (err) {
+      // socket may not be initialized in some environments
+      console.warn("Socket emit failed:", err.message);
+    }
 
     res.status(201).json(block);
   } catch (error) {
