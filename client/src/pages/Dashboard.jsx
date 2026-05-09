@@ -1,8 +1,10 @@
 import {
   useContext,
+  useCallback,
   useEffect,
   useState,
 } from "react";
+import { useLocation } from "react-router-dom";
 
 import {
   AuthContext,
@@ -34,6 +36,7 @@ import ActivityPanel from "../components/activity/ActivityPanel";
 const Dashboard = () => {
   const { user } =
     useContext(AuthContext);
+  const location = useLocation();
 
   const [stats, setStats] =
     useState(null);
@@ -44,8 +47,7 @@ const Dashboard = () => {
   const [search, setSearch] =
     useState("");
 
-  const fetchDashboard =
-    async () => {
+  const fetchDashboard = useCallback(async () => {
       try {
         let data;
 
@@ -64,10 +66,9 @@ const Dashboard = () => {
       } catch (error) {
         console.log(error);
       }
-    };
+    }, [user]);
 
-  const fetchBlocks =
-    async () => {
+  const fetchBlocks = useCallback(async () => {
       try {
         const data =
           await getBlocks();
@@ -76,14 +77,33 @@ const Dashboard = () => {
       } catch (error) {
         console.log(error);
       }
-    };
+    }, []);
 
   useEffect(() => {
     if (user) {
       fetchDashboard();
       fetchBlocks();
     }
-  }, [user]);
+  }, [user, fetchDashboard, fetchBlocks]);
+
+  useEffect(() => {
+    const section = location.state?.section;
+
+    if (!section) return;
+
+    const timer = window.setTimeout(() => {
+      const element = document.getElementById(section);
+
+      if (element) {
+        element.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+    }, 0);
+
+    return () => window.clearTimeout(timer);
+  }, [location.state?.section, blocks, stats]);
 
   useEffect(() => {
     if (!user) return;
@@ -118,7 +138,7 @@ const Dashboard = () => {
       socket.off("activityUpdated", handleActivity);
       socket.off("workloadUpdated");
     };
-  }, [user]);
+  }, [user, fetchDashboard]);
 
   if (!user) {
     return (

@@ -2,6 +2,7 @@ const express = require("express");
 
 const {
   getEngineers,
+  getUserHistory,
 } = require("../controllers/userController");
 
 const protect = require("../middleware/authMiddleware");
@@ -13,6 +14,12 @@ router.get(
   "/engineers",
   protect,
   getEngineers
+);
+
+router.get(
+  "/:userId/history",
+  protect,
+  getUserHistory
 );
 
 module.exports =

@@ -3,6 +3,7 @@ const Block = require("../models/Block");
 const Workflow = require("../models/Workflow");
 
 const ActivityLog = require("../models/ActivityLog");
+const UserHistory = require("../models/UserHistory");
 const { getIo } = require("../socket");
 
 const allowedTransitions = {
@@ -123,6 +124,24 @@ exports.updateWorkflowStatus =
           details: `${req.user.name} moved ${block.name} from ${previousStatus} to ${newStatus}`,
         }
       );
+
+      // USER HISTORY LOG - Engineer
+      try {
+        await UserHistory.create({
+          user: req.user._id,
+          action: "STAGE_UPDATED",
+          block: block._id,
+          blockName: block.name,
+          description: `Updated ${block.name} from ${previousStatus} to ${newStatus}`,
+          details: {
+            blockId: block._id,
+            previousStatus,
+            newStatus,
+          },
+        });
+      } catch (err) {
+        console.warn("UserHistory creation failed:", err.message);
+      }
 
       try {
         const io = getIo();

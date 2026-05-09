@@ -7,6 +7,9 @@ import {
 import Login from "./pages/Login";
 
 import Dashboard from "./pages/Dashboard";
+import BlockDetails from "./pages/BlockDetails";
+import EngineersPage from "./pages/EngineersPage";
+import EngineerActivityTimeline from "./pages/EngineerActivityTimeline";
 
 import ProtectedRoute from "./components/common/ProtectedRoute";
 
@@ -23,6 +26,33 @@ function App() {
         element={
           <ProtectedRoute>
             <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/blocks/:blockId"
+        element={
+          <ProtectedRoute>
+            <BlockDetails />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/engineers"
+        element={
+          <ProtectedRoute>
+            <EngineersPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/engineers/:engineerId/history"
+        element={
+          <ProtectedRoute>
+            <EngineerActivityTimeline />
           </ProtectedRoute>
         }
       />

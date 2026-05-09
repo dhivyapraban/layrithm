@@ -5,6 +5,7 @@ const Block = require("../models/Block");
 const User = require("../models/User");
 
 const ActivityLog = require("../models/ActivityLog");
+const UserHistory = require("../models/UserHistory");
 
 const { getIo } = require("../socket");
 
@@ -110,6 +111,24 @@ exports.assignEngineer =
           details: `${req.user.name} assigned ${block.name} to ${engineer.name}`,
         }
       );
+
+      // USER HISTORY LOG - Manager
+      try {
+        await UserHistory.create({
+          user: req.user._id,
+          action: "BLOCK_ASSIGNED",
+          block: block._id,
+          blockName: block.name,
+          description: `Assigned ${block.name} to ${engineer.name}`,
+          details: {
+            engineerId: engineer._id,
+            engineerName: engineer.name,
+            blockId: block._id,
+          },
+        });
+      } catch (err) {
+        console.warn("UserHistory creation failed:", err.message);
+      }
 
       try {
         const io = getIo();

@@ -1,3 +1,8 @@
+import { useContext } from "react";
+import { useNavigate } from "react-router-dom";
+
+import { AuthContext } from "../../context/AuthContext";
+
 const getStatusClass = (
   status
 ) => {
@@ -44,6 +49,15 @@ const getComplexityClass =
 const BlockTable = ({
   blocks,
 }) => {
+  const navigate =
+    useNavigate();
+
+  const { user } =
+    useContext(AuthContext);
+
+  const canViewBlock =
+    () => user?.role === "manager";
+
   return (
     <div className="table-container">
       <div className="table-responsive">
@@ -99,6 +113,14 @@ const BlockTable = ({
                         block._id
                       }
 
+                      onClick={() => {
+                        if (canViewBlock()) {
+                          navigate(
+                            `/blocks/${block._id}`
+                          );
+                        }
+                      }}
+
                       style={{
                         background:
                           isOverdue
@@ -116,6 +138,18 @@ const BlockTable = ({
 
                         transition:
                           "all 0.25s ease",
+
+                        cursor:
+                          canViewBlock(
+                          )
+                            ? "pointer"
+                            : "default",
+
+                        opacity:
+                          canViewBlock(
+                          )
+                            ? 1
+                            : 1,
                       }}
                     >
                       {/* BLOCK INFO */}
@@ -264,8 +298,22 @@ const BlockTable = ({
 
                               fontSize:
                                 "12px",
+
+                              display:
+                                "inline-flex",
+
+                              alignItems:
+                                "center",
+
+                              gap: "6px",
                             }}
                           >
+                            {canViewBlock(
+                              block
+                            )
+                              ? "View details"
+                              : "Restricted"}
+                            {" • "}
                             {
                               block.type
                             }
@@ -334,7 +382,6 @@ const BlockTable = ({
                             style={{
                               fontSize:
                                 "12px",
-
                               color:
                                 "#64748b",
                             }}

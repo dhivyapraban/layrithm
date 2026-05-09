@@ -3,6 +3,7 @@ const Approval = require("../models/Approval");
 const Block = require("../models/Block");
 
 const ActivityLog = require("../models/ActivityLog");
+const UserHistory = require("../models/UserHistory");
 
 const { getIo } = require("../socket");
 
@@ -94,6 +95,20 @@ exports.reviewBlock =
           }
         );
 
+        // USER HISTORY LOG
+        try {
+          await UserHistory.create({
+            user: req.user._id,
+            action: "BLOCK_APPROVED",
+            block: block._id,
+            blockName: block.name,
+            description: `Approved ${block.name}`,
+            details: { blockId: block._id },
+          });
+        } catch (err) {
+          console.warn("UserHistory creation failed:", err.message);
+        }
+
         try {
           const io = getIo();
           io.emit("activityUpdated", activity);
@@ -123,6 +138,20 @@ exports.reviewBlock =
             details: `${req.user.name} rejected ${block.name}. Comment: ${comment}`,
           }
         );
+
+        // USER HISTORY LOG
+        try {
+          await UserHistory.create({
+            user: req.user._id,
+            action: "BLOCK_REJECTED",
+            block: block._id,
+            blockName: block.name,
+            description: `Rejected ${block.name}. Reason: ${comment}`,
+            details: { blockId: block._id, reason: comment },
+          });
+        } catch (err) {
+          console.warn("UserHistory creation failed:", err.message);
+        }
 
         try {
           const io = getIo();

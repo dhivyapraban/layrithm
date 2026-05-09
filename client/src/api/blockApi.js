@@ -20,3 +20,13 @@ export const getBlocks =
 
     return res.data;
   };
+
+export const getBlockDetails =
+  async (blockId) => {
+    const res =
+      await API.get(
+        `/blocks/${blockId}`
+      );
+
+    return res.data;
+  };

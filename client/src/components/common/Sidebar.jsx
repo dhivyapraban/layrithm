@@ -7,6 +7,10 @@ import {
   LogOut,
   ShieldCheck,
 } from "lucide-react";
+import { useContext } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+
+import { AuthContext } from "../../context/AuthContext";
 
 const navItems = [
   {
@@ -58,6 +62,10 @@ const navItems = [
 ];
 
 const Sidebar = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { user } = useContext(AuthContext);
+
   const handleLogout =
     () => {
       window.location.href =
@@ -81,6 +89,34 @@ const Sidebar = () => {
         });
       }
     };
+
+  const visibleNavItems = navItems.filter((item) => {
+    if (user?.role !== "engineer") {
+      return true;
+    }
+
+    return ![
+      "Engineers",
+      "Analytics",
+      "Workloads",
+      "Audit Trail",
+    ].includes(item.name);
+  });
+
+  const isDashboardPage = location.pathname === "/dashboard";
+
+  const navigateToDashboardSection = (section) => {
+    if (isDashboardPage) {
+      scrollToSection(section);
+      return;
+    }
+
+    navigate("/dashboard", {
+      state: {
+        section,
+      },
+    });
+  };
 
   return (
     <aside
@@ -181,21 +217,40 @@ const Sidebar = () => {
             gap: "10px",
           }}
         >
-          {navItems.map(
+          {visibleNavItems.map(
             (item) => {
               const Icon =
                 item.icon;
+              const displayName =
+                user?.role === "engineer" &&
+                item.name === "Workflow"
+                  ? "Workflow Board"
+                  : item.name;
+
+              const handleClick = () => {
+                if (item.name === "Engineers") {
+                  navigate("/engineers");
+                } else if (item.name === "Analytics") {
+                  navigateToDashboardSection("analytics-section");
+                } else if (item.name === "Workloads") {
+                  navigateToDashboardSection("engineers-workload-section");
+                } else if (item.name === "Audit Trail") {
+                  navigateToDashboardSection("audit-section");
+                } else if (item.name === "Blocks") {
+                  navigateToDashboardSection("blocks-section");
+                } else if (item.name === "Workflow") {
+                  navigateToDashboardSection("workflow-section");
+                } else {
+                  navigateToDashboardSection(item.target);
+                }
+              };
 
               return (
                 <button
                   key={
                     item.name
                   }
-                  onClick={() =>
-                    scrollToSection(
-                      item.target
-                    )
-                  }
+                  onClick={handleClick}
                   className="sidebar-link"
                   style={{
                     textDecoration:
@@ -280,9 +335,7 @@ const Sidebar = () => {
                           "15px",
                       }}
                     >
-                      {
-                        item.name
-                      }
+                      {displayName}
                     </span>
                   </div>
                 </button>

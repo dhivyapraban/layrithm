@@ -9,3 +9,13 @@ export const getEngineers =
 
     return res.data;
   };
+
+export const getUserHistory =
+  async (userId) => {
+    const res =
+      await API.get(
+        `/users/${userId}/history`
+      );
+
+    return res.data;
+  };
