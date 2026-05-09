@@ -46,9 +46,9 @@ const getBlockStatusColor = (status) => {
 
   if (status === "In Progress") {
     return {
-      bg: "rgba(59, 130, 246, 0.12)",
-      border: "rgba(59, 130, 246, 0.25)",
-      text: "#3b82f6",
+      bg: "rgba(251, 191, 36, 0.12)",
+      border: "rgba(251, 191, 36, 0.25)",
+      text: "#fbbf24",
     };
   }
 
@@ -98,9 +98,9 @@ const getActionColor = (action) => {
       text: "#ef4444",
     },
     BLOCK_ASSIGNED: {
-      bg: "rgba(59, 130, 246, 0.12)",
-      border: "rgba(59, 130, 246, 0.35)",
-      text: "#3b82f6",
+      bg: "rgba(251, 191, 36, 0.12)",
+      border: "rgba(251, 191, 36, 0.35)",
+      text: "#fbbf24",
     },
     STAGE_UPDATED: {
       bg: "rgba(139, 92, 246, 0.12)",
@@ -126,9 +126,9 @@ const getActionColor = (action) => {
 
   return (
     colorMap[action] || {
-      bg: "rgba(96, 165, 250, 0.12)",
-      border: "rgba(96, 165, 250, 0.35)",
-      text: "#60a5fa",
+      bg: "rgba(251, 191, 36, 0.12)",
+      border: "rgba(251, 191, 36, 0.35)",
+      text: "#fbbf24",
     }
   );
 };
@@ -194,13 +194,13 @@ const EngineerActivityTimeline = () => {
           }}
         >
           <div>
-            <p style={{ color: "#60a5fa", fontWeight: 700, marginBottom: "6px" }}>
+            <p style={{ color: "#e6e60ef2", fontWeight: 700, marginBottom: "6px" }}>
               Activity History
             </p>
-            <h1 style={{ fontSize: "30px", color: "#f8fafc", marginBottom: "8px" }}>
+            <h1 style={{ fontSize: "30px", color: "#ffffff", marginBottom: "8px" }}>
               {engineer?.name || "Engineer Activity"}
             </h1>
-            <p style={{ color: "#94a3b8", fontSize: "14px" }}>
+            <p style={{ color: "#b6c1c1", fontSize: "14px" }}>
               {engineer?.email || ""}
             </p>
           </div>
@@ -209,8 +209,8 @@ const EngineerActivityTimeline = () => {
             type="button"
             onClick={() => navigate(user?.role === "manager" ? "/engineers" : "/dashboard")}
             style={{
-              background: "#1e293b",
-              border: "1px solid rgba(148,163,184,0.25)",
+              background: "#1b1b18",
+              border: "1px solid rgba(227, 232, 239, 0.25)",
               color: "#e2e8f0",
               padding: "10px 14px",
               borderRadius: "12px",
@@ -248,9 +248,9 @@ const EngineerActivityTimeline = () => {
           <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
             <div
               style={{
-                border: "1px solid #263248",
+                border: "1px solid #7d7c39",
                 borderRadius: "20px",
-                background: "#111827",
+                background: "#151514",
                 padding: "24px",
               }}
             >
@@ -259,17 +259,17 @@ const EngineerActivityTimeline = () => {
                   <h2 style={{ fontSize: "22px", marginBottom: "8px", color: "#f8fafc" }}>
                     Assigned Blocks
                   </h2>
-                  <p style={{ color: "#94a3b8", fontSize: "14px" }}>
+                  <p style={{ color: "#939699", fontSize: "14px" }}>
                     Blocks currently assigned to this engineer.
                   </p>
                 </div>
-                <div style={{ color: "#60a5fa", fontWeight: 700, alignSelf: "center" }}>
+                <div style={{ color: "#fbbf24", fontWeight: 700, alignSelf: "center" }}>
                   {assignedBlocks.length} total
                 </div>
               </div>
 
               {assignedBlocks.length === 0 ? (
-                <p style={{ color: "#94a3b8" }}>No blocks assigned yet.</p>
+                <p style={{ color: "#c2cad4" }}>No blocks assigned yet.</p>
               ) : (
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "14px" }}>
                   {assignedBlocks.map((block) => {
@@ -298,9 +298,9 @@ const EngineerActivityTimeline = () => {
                           }
                         }}
                         style={{
-                          border: "1px solid rgba(148,163,184,0.18)",
+                          border: "1px solid rgba(210, 198, 19, 0.18)",
                           borderRadius: "16px",
-                          background: "rgba(15,23,42,0.85)",
+                          background: "rgba(17, 18, 18, 0.7)",
                           padding: "16px",
                           display: "flex",
                           flexDirection: "column",
@@ -309,12 +309,12 @@ const EngineerActivityTimeline = () => {
                           transition: "transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease",
                         }}
                         onMouseEnter={(event) => {
-                          event.currentTarget.style.borderColor = "rgba(96,165,250,0.45)";
+                          event.currentTarget.style.borderColor = "rgba(251,191,36,0.45)";
                           event.currentTarget.style.transform = "translateY(-2px)";
-                          event.currentTarget.style.boxShadow = "0 12px 28px rgba(15,23,42,0.35)";
+                          event.currentTarget.style.boxShadow = "0 12px 28px rgba(42, 38, 15, 0.35)";
                         }}
                         onMouseLeave={(event) => {
-                          event.currentTarget.style.borderColor = "rgba(148,163,184,0.18)";
+                          event.currentTarget.style.borderColor = "rgba(184, 181, 148, 0.18)";
                           event.currentTarget.style.transform = "translateY(0)";
                           event.currentTarget.style.boxShadow = "none";
                         }}
@@ -324,7 +324,7 @@ const EngineerActivityTimeline = () => {
                             <p style={{ color: "#f8fafc", fontWeight: 700, fontSize: "16px", marginBottom: "4px" }}>
                               {block.name}
                             </p>
-                            <p style={{ color: "#94a3b8", fontSize: "12px" }}>
+                            <p style={{ color: "#dfe3e9", fontSize: "12px" }}>
                               {block.type} · {block.complexity}
                             </p>
                           </div>
@@ -362,7 +362,7 @@ const EngineerActivityTimeline = () => {
                           </p>
                         )}
 
-                        <p style={{ color: "#60a5fa", fontSize: "12px", fontWeight: 700 }}>
+                        <p style={{ color: "#fbbf24", fontSize: "12px", fontWeight: 700 }}>
                           View block timeline logs →
                         </p>
                       </div>
@@ -374,9 +374,9 @@ const EngineerActivityTimeline = () => {
 
             <div
               style={{
-                border: "1px solid #263248",
+                border: "1px solid #e7c3237c",
                 borderRadius: "20px",
-                background: "#111827",
+                background: "#171716",
                 padding: "24px",
               }}
             >
@@ -424,7 +424,7 @@ const EngineerActivityTimeline = () => {
                                 top: "20px",
                                 bottom: "-20px",
                                 width: "2px",
-                                background: "rgba(148,163,184,0.35)",
+                                background: "rgba(217, 222, 230, 0.35)",
                               }}
                             />
                           )}

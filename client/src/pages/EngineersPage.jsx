@@ -61,13 +61,13 @@ const EngineersPage = () => {
           }}
         >
           <div>
-            <p style={{ color: "#60a5fa", fontWeight: 700, marginBottom: "6px" }}>
+            <p style={{ color: "#fafa60d8", fontWeight: 700, marginBottom: "6px" }}>
               Team
             </p>
-            <h1 style={{ fontSize: "30px", color: "#f8fafc", marginBottom: "8px" }}>
+            <h1 style={{ fontSize: "30px", color: "#ffffffd8", marginBottom: "8px" }}>
               Engineers
             </h1>
-            <p style={{ color: "#94a3b8", fontSize: "14px" }}>
+            <p style={{ color: "#ffffffd8", fontSize: "14px" }}>
               Click on an engineer to view their activity history.
             </p>
           </div>
@@ -76,9 +76,9 @@ const EngineersPage = () => {
             type="button"
             onClick={() => navigate("/dashboard")}
             style={{
-              background: "#1e293b",
-              border: "1px solid rgba(148,163,184,0.25)",
-              color: "#e2e8f0",
+              background: "#39d324ee",
+              border: "1px solid rgba(171, 180, 193, 0.25)",
+              color: "#000000c7",
               padding: "10px 14px",
               borderRadius: "12px",
             }}
@@ -90,7 +90,7 @@ const EngineersPage = () => {
         {loading ? (
           <div
             style={{
-              border: "1px solid #263248",
+              border: "1px solid #63676f",
               borderRadius: "18px",
               padding: "24px",
               color: "#cbd5e1",
@@ -120,16 +120,16 @@ const EngineersPage = () => {
             }}
           >
             {engineers.length === 0 ? (
-              <p style={{ color: "#94a3b8" }}>No engineers found.</p>
+              <p style={{ color: "#d0d5dd" }}>No engineers found.</p>
             ) : (
               engineers.map((engineer) => (
                 <div
                   key={engineer._id}
                   onClick={() => navigate(`/engineers/${engineer._id}/history`)}
                   style={{
-                    border: "1px solid #263248",
+                    border: "1px solid #484826",
                     borderRadius: "18px",
-                    background: "linear-gradient(145deg,#131c30,#0f172a)",
+                    background: "#ffffff14",
                     padding: "20px",
                     cursor: "pointer",
                     transition: "all 0.25s ease",
@@ -138,15 +138,15 @@ const EngineersPage = () => {
                     gap: "12px",
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = "linear-gradient(145deg,#1a2442,#131c30)";
-                    e.currentTarget.style.borderColor = "#3b82f6";
+                    e.currentTarget.style.background = "#2b29293f";
+                    e.currentTarget.style.borderColor = "#eaff00";
                     e.currentTarget.style.transform = "translateY(-4px)";
                     e.currentTarget.style.boxShadow =
-                      "0 12px 32px rgba(59,130,246,0.15)";
+                      "0 12px 32px rgba(111, 113, 117, 0.15)";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = "linear-gradient(145deg,#131c30,#0f172a)";
-                    e.currentTarget.style.borderColor = "#263248";
+                    e.currentTarget.style.background = "#2b29293f";
+                    e.currentTarget.style.borderColor = "#e6f63bc8";
                     e.currentTarget.style.transform = "translateY(0)";
                     e.currentTarget.style.boxShadow = "none";
                   }}
@@ -157,7 +157,7 @@ const EngineersPage = () => {
                       width: "60px",
                       height: "60px",
                       borderRadius: "999px",
-                      background: "linear-gradient(135deg, #3b82f6, #8b5cf6)",
+                      background: "linear-gradient(135deg, #3b82f6, #262628)",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -224,7 +224,7 @@ const EngineersPage = () => {
                         width: "100%",
                         height: "6px",
                         borderRadius: "999px",
-                        background: "rgba(148,163,184,0.15)",
+                        background: "rgba(169, 174, 180, 0.15)",
                         overflow: "hidden",
                       }}
                     >
@@ -250,7 +250,7 @@ const EngineersPage = () => {
                   {/* View History Link */}
                   <p
                     style={{
-                      color: "#60a5fa",
+                      color: "#fad960",
                       fontSize: "12px",
                       fontWeight: 600,
                       marginTop: "8px",

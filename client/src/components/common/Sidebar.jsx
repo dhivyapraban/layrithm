@@ -129,7 +129,7 @@ const Sidebar = () => {
           "260px",
 
         background:
-          "linear-gradient(180deg, #0f172a 0%, #111827 100%)",
+          "linear-gradient(180deg, #1a1a1a 0%, #111111 100%)",
 
         borderRight:
           "1px solid rgba(148,163,184,0.12)",
@@ -189,7 +189,7 @@ const Sidebar = () => {
           <p
             style={{
               color:
-                "#64748b",
+                "#b0b0b0",
 
               fontSize:
                 "13px",
@@ -281,12 +281,12 @@ const Sidebar = () => {
                       "all 0.25s ease",
 
                     color:
-                      "#cbd5e1",
+                      "#f5f5f5",
                   }}
 
                   onMouseEnter={(e) => {
                     e.currentTarget.style.background =
-                      "rgba(59,130,246,0.12)";
+                      "rgba(251,191,36,0.12)";
 
                     e.currentTarget.style.color =
                       "#ffffff";
@@ -300,7 +300,7 @@ const Sidebar = () => {
                       "transparent";
 
                     e.currentTarget.style.color =
-                      "#cbd5e1";
+                      "#f5f5f5";
 
                     e.currentTarget.style.transform =
                       "translateX(0px)";
@@ -367,10 +367,10 @@ const Sidebar = () => {
             gap: "10px",
 
             background:
-              "#dc2626",
+              "#fb2424dd",
 
             color:
-              "white",
+              "#ffffff",
 
             border:
               "none",
@@ -389,6 +389,12 @@ const Sidebar = () => {
 
             transition:
               "0.2s ease",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background = "#f50b0b";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background = "#fb2424dd";
           }}
         >
           <LogOut

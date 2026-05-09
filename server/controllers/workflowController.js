@@ -47,6 +47,7 @@ exports.updateWorkflowStatus =
       // only assigned engineer
 
       if (
+        !block.assignedEngineer ||
         block.assignedEngineer.toString() !==
         req.user._id.toString()
       ) {

@@ -16,7 +16,7 @@ const Navbar = () => {
   return (
     <div
       style={{
-        background: "#111827",
+        background: "#1a1a1a",
 
         padding: "20px",
 
@@ -41,7 +41,7 @@ const Navbar = () => {
         <p
           style={{
             color:
-              "#94a3b8",
+              "#f5f5f5",
           }}
         >
           Analog Layout
@@ -68,7 +68,7 @@ const Navbar = () => {
           <p
             style={{
               color:
-                "#94a3b8",
+                "#f5f5f5",
             }}
           >
             {

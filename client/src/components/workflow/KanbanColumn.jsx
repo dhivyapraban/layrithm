@@ -30,7 +30,7 @@ const KanbanColumn = ({
         <div
           style={{
             border:
-              "1px dashed rgba(148, 163, 184, 0.15)",
+              "1px dashed rgba(226, 219, 78, 0.7)",
 
             borderRadius: "18px",
 
@@ -39,7 +39,7 @@ const KanbanColumn = ({
             textAlign: "center",
 
             background:
-              "rgba(15, 23, 42, 0.35)",
+              "rgba(0, 0, 0, 0.12)",
 
             color: "#64748b",
 

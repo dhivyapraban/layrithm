@@ -65,10 +65,10 @@ const ActivityPanel =
               "ASSIGNMENT",
 
             color:
-              "#3b82f6",
+              "#fbbf24",
 
             glow:
-              "rgba(59,130,246,0.45)",
+              "rgba(251,191,36,0.45)",
           };
         }
 
@@ -185,7 +185,7 @@ const ActivityPanel =
       "thin",
 
     scrollbarColor:
-      "#334155 transparent",
+      "#2c2f32 transparent",
   }}
 >
           {activities.map(
@@ -252,7 +252,8 @@ const ActivityPanel =
                         background:
                           type.color,
 
-                        boxShadow: `0 0 16px ${type.glow}`,
+                        boxShadow:
+                          "0 0 14px rgba(255,255,255,0.16)",
 
                         zIndex: 2,
                       }}
@@ -274,7 +275,7 @@ const ActivityPanel =
                             "80px",
 
                           background:
-                            "linear-gradient(to bottom, rgba(59,130,246,0.35), transparent)",
+                            "rgba(255, 255, 255, 0)",
 
                           marginTop:
                             "6px",
@@ -290,10 +291,10 @@ const ActivityPanel =
                       flex: 1,
 
                       background:
-                        "linear-gradient(145deg, rgba(30,41,59,0.92), rgba(15,23,42,0.92))",
+                        "linear-gradient(145deg, rgba(20, 21, 21, 0.92), rgba(26, 27, 28, 0.92))",
 
                       border:
-                        "1px solid rgba(148,163,184,0.12)",
+                        "1px solid rgba(148, 163, 184, 0)",
 
                       borderRadius:
                         "20px",
@@ -318,7 +319,7 @@ const ActivityPanel =
                         "translateY(-4px)";
 
                       e.currentTarget.style.border =
-                        "1px solid rgba(59,130,246,0.25)";
+                        "1px solid rgba(225, 222, 212, 0.59)";
 
                       e.currentTarget.style.boxShadow =
                         "0 20px 40px rgba(0,0,0,0.35)";
@@ -396,7 +397,7 @@ const ActivityPanel =
                       <div
                         style={{
                           color:
-                            "#64748b",
+                            "#b0b0b0",
 
                           fontSize:
                             "13px",
