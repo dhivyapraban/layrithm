@@ -9,13 +9,13 @@ const StatCard = ({
         minWidth: "220px",
 
         borderLeft:
-          "5px solid #3b82f6",
+          "5px solid #fbbf24",
       }}
     >
       <h3
         style={{
           color:
-            "#94a3b8",
+            "#f5f5f5",
         }}
       >
         {title}

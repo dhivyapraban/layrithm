@@ -5,19 +5,19 @@ const workflowStages = [
   {
     title: "Not Started",
     icon: "🕒",
-    color: "#64748b",
+    color: "#b0b0b0",
   },
 
   {
     title: "In Progress",
     icon: "⚡",
-    color: "#3b82f6",
+    color: "#fbbf24",
   },
 
   {
     title: "DRC",
     icon: drcIcon,
-    color: "#2563eb",
+    color: "#fbbf24",
     isImage: true,
   },
 
@@ -63,10 +63,10 @@ const KanbanBoard = ({
               className="kanban-column"
               style={{
                 background:
-                  "linear-gradient(180deg, #111827 0%, #0f172a 100%)",
+                  "linear-gradient(180deg, #1a1a1a 0%, #111111 100%)",
 
                 border:
-                  "1px solid rgba(148,163,184,0.12)",
+                  "1px solid rgba(251,191,36,0.14)",
 
                 borderRadius:
                   "22px",
@@ -100,7 +100,7 @@ const KanbanBoard = ({
                     "14px",
 
                   borderBottom:
-                    "1px solid rgba(255,255,255,0.06)",
+                    "1px solid rgba(251,191,36,0.08)",
                 }}
               >
                 <div
@@ -182,7 +182,7 @@ const KanbanBoard = ({
                     <p
                       style={{
                         color:
-                          "#94a3b8",
+                          "#f5f5f5",
 
                         fontSize:
                           "12px",
@@ -372,7 +372,7 @@ const KanbanBoard = ({
                               "11px",
 
                             color:
-                              "#94a3b8",
+                              "#f5f5f5",
                           }}
                         >
                           {block.isOverdue

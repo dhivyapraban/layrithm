@@ -38,7 +38,7 @@ const getPriorityColor =
         return "#22c55e";
 
       default:
-        return "#64748b";
+        return "#b0b0b0";
     }
   };
 
@@ -153,7 +153,7 @@ const WorkflowCard = ({
                 "13px",
 
               color:
-                "#94a3b8",
+                "#f5f5f5",
             }}
           >
             {
@@ -286,7 +286,7 @@ const WorkflowCard = ({
       <p
         style={{
           color:
-            "#cbd5e1",
+            "#f5f5f5",
 
           fontSize:
             "14px",
@@ -328,7 +328,7 @@ const WorkflowCard = ({
           <span
             style={{
               color:
-                "#94a3b8",
+                "#f5f5f5",
             }}
           >
             Effort
@@ -361,7 +361,7 @@ const WorkflowCard = ({
           <span
             style={{
               color:
-                "#94a3b8",
+                "#f5f5f5",
             }}
           >
             Engineer
@@ -394,7 +394,7 @@ const WorkflowCard = ({
           <span
             style={{
               color:
-                "#94a3b8",
+                "#f5f5f5",
             }}
           >
             Tech Node

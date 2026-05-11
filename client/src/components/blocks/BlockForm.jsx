@@ -3,7 +3,7 @@ import {
 } from "react";
 
 import toast from "react-hot-toast";
-
+import "./AnimatedButton.css";
 import {
   createBlock,
 } from "../../api/blockApi";
@@ -181,41 +181,9 @@ const BlockForm = ({
           handleChange
         }
       />
-
-      <button
-        type="submit"
-        style={{
-          marginTop: "6px",
-
-          background:
-            "linear-gradient(135deg, #2563eb, #1d4ed8)",
-
-          color:
-            "white",
-
-          border:
-            "none",
-
-          padding:
-            "14px",
-
-          borderRadius:
-            "14px",
-
-          fontWeight:
-            "700",
-
-          fontSize:
-            "15px",
-
-          cursor:
-            "pointer",
-
-          transition:
-            "0.2s ease",
-        }}
-      >
-        Create Workflow Block
+      <button type="submit" className="animated-button">
+        <span className="text">Create Workflow Block</span>
+        <span className="circle"></span>
       </button>
     </form>
   );

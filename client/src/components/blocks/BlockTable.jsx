@@ -276,7 +276,7 @@ const BlockTable = ({
                           <span
                             style={{
                               color:
-                                "#94a3b8",
+                                "#f5f5f5",
 
                               fontSize:
                                 "13px",
@@ -294,7 +294,7 @@ const BlockTable = ({
                           <span
                             style={{
                               color:
-                                "#64748b",
+                                "#b0b0b0",
 
                               fontSize:
                                 "12px",
@@ -383,7 +383,7 @@ const BlockTable = ({
                               fontSize:
                                 "12px",
                               color:
-                                "#64748b",
+                                "#b0b0b0",
                             }}
                           >
                             Estimated
@@ -458,7 +458,7 @@ const BlockTable = ({
                               color:
                                 isOverdue
                                   ? "#f87171"
-                                  : "#cbd5e1",
+                                  : "#f5f5f5",
 
                               fontWeight:
                                 "600",
@@ -482,7 +482,7 @@ const BlockTable = ({
                               color:
                                 isOverdue
                                   ? "#ef4444"
-                                  : "#64748b",
+                                  : "#b0b0b0",
 
                               fontWeight:
                                 isOverdue
@@ -509,10 +509,10 @@ const BlockTable = ({
                               "10px",
 
                             background:
-                              "rgba(59,130,246,0.12)",
+                              "rgba(251,191,36,0.12)",
 
                             color:
-                              "#60a5fa",
+                              "#fbbf24",
 
                             fontSize:
                               "13px",
@@ -541,7 +541,7 @@ const BlockTable = ({
                       "60px 20px",
 
                     color:
-                      "#94a3b8",
+                      "#f5f5f5",
 
                     fontSize:
                       "15px",

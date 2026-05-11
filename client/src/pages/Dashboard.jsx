@@ -211,7 +211,7 @@ const Dashboard = () => {
           <p
             style={{
               color:
-                "#94a3b8",
+                "#f5f5f5",
 
               fontSize:
                 "16px",
@@ -337,7 +337,7 @@ const Dashboard = () => {
 
         <p
           style={{
-            color: "#94a3b8",
+            color: "#f5f5f5",
             fontSize: "15px",
           }}
         >
@@ -349,9 +349,9 @@ const Dashboard = () => {
         style={{
           padding: "10px 16px",
           borderRadius: "14px",
-          background: "rgba(59,130,246,0.12)",
-          border: "1px solid rgba(59,130,246,0.25)",
-          color: "#60a5fa",
+          background: "rgba(251,191,36,0.12)",
+          border: "1px solid rgba(251,191,36,0.25)",
+          color: "#fbbf24",
           fontWeight: "700",
           fontSize: "14px",
         }}
@@ -372,7 +372,7 @@ const Dashboard = () => {
 
       <div
         style={{
-          background: "linear-gradient(145deg, #172033, #111827)",
+          background: "linear-gradient(145deg, #262626, #1a1a1a)",
           border: "1px solid rgba(148,163,184,0.12)",
           borderRadius: "24px",
           padding: "28px",
@@ -396,7 +396,7 @@ const Dashboard = () => {
 
           <p
             style={{
-              color: "#94a3b8",
+              color: "#f5f5f5",
               fontSize: "14px",
             }}
           >
@@ -422,7 +422,7 @@ const Dashboard = () => {
 
         <div
           style={{
-            background: "linear-gradient(145deg, #172033, #111827)",
+            background: "linear-gradient(145deg, #262626, #1a1a1a)",
             border: "1px solid rgba(148,163,184,0.12)",
             borderRadius: "24px",
             padding: "24px",
@@ -453,7 +453,7 @@ const Dashboard = () => {
                   marginBottom: "8px",
                 }}
               >
-                <span style={{ color: "#cbd5e1" }}>
+                <span style={{ color: "#f5f5f5" }}>
                   Completion Efficiency
                 </span>
 
@@ -478,7 +478,7 @@ const Dashboard = () => {
                 style={{
                   width: "100%",
                   height: "10px",
-                  background: "#1e293b",
+                  background: "#1f1f1f",
                   borderRadius: "999px",
                   overflow: "hidden",
                 }}
@@ -509,7 +509,7 @@ const Dashboard = () => {
                   marginBottom: "8px",
                 }}
               >
-                <span style={{ color: "#cbd5e1" }}>
+                <span style={{ color: "#f5f5f5" }}>
                   Approval Load
                 </span>
 
@@ -527,7 +527,7 @@ const Dashboard = () => {
                 style={{
                   width: "100%",
                   height: "10px",
-                  background: "#1e293b",
+                  background: "#1f1f1f",
                   borderRadius: "999px",
                   overflow: "hidden",
                 }}
@@ -551,7 +551,7 @@ const Dashboard = () => {
 
         <div
           style={{
-            background: "linear-gradient(145deg, #172033, #111827)",
+            background: "linear-gradient(145deg, #262626, #1a1a1a)",
             border: "1px solid rgba(148,163,184,0.12)",
             borderRadius: "24px",
             padding: "24px",
@@ -576,15 +576,15 @@ const Dashboard = () => {
           >
             <div
               style={{
-                background: "rgba(59,130,246,0.1)",
-                border: "1px solid rgba(59,130,246,0.18)",
+                background: "rgba(251,191,36,0.1)",
+                border: "1px solid rgba(251,191,36,0.18)",
                 borderRadius: "18px",
                 padding: "18px",
               }}
             >
               <div
                 style={{
-                  color: "#93c5fd",
+                  color: "#fbbf24",
                   fontSize: "13px",
                   marginBottom: "10px",
                 }}
@@ -728,7 +728,7 @@ const Dashboard = () => {
 
         <p
           style={{
-            color: "#94a3b8",
+            color: "#f5f5f5",
             fontSize: "15px",
           }}
         >
@@ -744,10 +744,10 @@ const Dashboard = () => {
           padding: "10px 18px",
           borderRadius: "999px",
           background:
-            "rgba(59,130,246,0.12)",
+            "rgba(251,191,36,0.12)",
           border:
-            "1px solid rgba(59,130,246,0.25)",
-          color: "#60a5fa",
+            "1px solid rgba(251,191,36,0.25)",
+          color: "#fbbf24",
           fontWeight: "700",
           fontSize: "14px",
         }}
@@ -772,7 +772,7 @@ const Dashboard = () => {
             key={engineer._id}
             style={{
               background:
-                "linear-gradient(145deg, #172033, #111827)",
+                "linear-gradient(145deg, #262626, #1a1a1a)",
 
               border:
                 "1px solid rgba(148,163,184,0.12)",
@@ -821,7 +821,7 @@ const Dashboard = () => {
                 <p
                   style={{
                     color:
-                      "#94a3b8",
+                      "#f5f5f5",
 
                     fontSize:
                       "13px",
@@ -885,7 +885,7 @@ const Dashboard = () => {
                 <span
                   style={{
                     color:
-                      "#cbd5e1",
+                      "#f5f5f5",
 
                     fontSize:
                       "14px",
@@ -917,7 +917,7 @@ const Dashboard = () => {
                   width: "100%",
                   height: "14px",
                   background:
-                    "#1e293b",
+                    "#1f1f1f",
                   borderRadius:
                     "999px",
                   overflow:
@@ -1039,7 +1039,7 @@ const Dashboard = () => {
                   }}
                 >
                   {
-                    engineer.availableCapacity
+                    engineer.availableCapacity.toFixed(2)
                   }h
                 </div>
               </div>
@@ -1049,10 +1049,10 @@ const Dashboard = () => {
               <div
                 style={{
                   background:
-                    "rgba(59,130,246,0.1)",
+                      "rgba(251,191,36,0.1)",
 
                   border:
-                    "1px solid rgba(59,130,246,0.2)",
+                    "1px solid rgba(251,191,36,0.2)",
 
                   borderRadius:
                     "18px",
@@ -1063,7 +1063,7 @@ const Dashboard = () => {
                 <div
                   style={{
                     color:
-                      "#93c5fd",
+                      "#fbbf24",
 
                     fontSize:
                       "12px",
@@ -1132,7 +1132,7 @@ const Dashboard = () => {
 
         <p
           style={{
-            color: "#94a3b8",
+            color: "#f5f5f5",
             fontSize: "15px",
           }}
         >
@@ -1176,7 +1176,7 @@ const Dashboard = () => {
     <div
       style={{
         background:
-          "linear-gradient(145deg, #172033, #111827)",
+          "linear-gradient(145deg, #262626, #1a1a1a)",
 
         border:
           "1px solid rgba(148,163,184,0.12)",
@@ -1193,20 +1193,6 @@ const Dashboard = () => {
         overflow: "hidden",
       }}
     >
-      {/* TOP GLOW */}
-
-      <div
-        style={{
-          position: "absolute",
-          top: "-80px",
-          right: "-80px",
-          width: "220px",
-          height: "220px",
-          background:
-            "radial-gradient(circle, rgba(59,130,246,0.18), transparent 70%)",
-          pointerEvents: "none",
-        }}
-      />
 
       {/* TIMELINE */}
 
@@ -1218,7 +1204,7 @@ const Dashboard = () => {
           width: "2px",
           height: "calc(100% - 120px)",
           background:
-            "linear-gradient(to bottom, rgba(59,130,246,0.5), transparent)",
+            "linear-gradient(to bottom, rgba(216, 207, 207, 0.55), rgba(255, 255, 255, 0))",
         }}
       />
 
@@ -1272,7 +1258,7 @@ const Dashboard = () => {
 
         <p
           style={{
-            color: "#94a3b8",
+            color: "#f5f5f5",
             fontSize: "15px",
           }}
         >
@@ -1287,10 +1273,10 @@ const Dashboard = () => {
           padding: "10px 16px",
           borderRadius: "14px",
           background:
-            "rgba(59,130,246,0.12)",
+            "rgba(251,191,36,0.12)",
           border:
-            "1px solid rgba(59,130,246,0.25)",
-          color: "#60a5fa",
+            "1px solid rgba(251,191,36,0.25)",
+          color: "#fbbf24",
           fontWeight: "700",
           fontSize: "14px",
         }}
@@ -1318,7 +1304,7 @@ const Dashboard = () => {
           padding: "32px",
           borderRadius: "28px",
           background:
-            "linear-gradient(145deg, #172033, #111827)",
+            "linear-gradient(145deg, #262626, #1a1a1a)",
           border:
             "1px solid rgba(148,163,184,0.12)",
           boxShadow:
@@ -1342,7 +1328,7 @@ const Dashboard = () => {
 
           <p
             style={{
-              color: "#94a3b8",
+              color: "#f5f5f5",
               fontSize: "14px",
             }}
           >
@@ -1372,7 +1358,7 @@ const Dashboard = () => {
         <div
           style={{
             background:
-              "linear-gradient(145deg, #172033, #111827)",
+              "linear-gradient(145deg, #262626, #1a1a1a)",
             border:
               "1px solid rgba(148,163,184,0.12)",
             borderRadius: "24px",
@@ -1449,9 +1435,9 @@ const Dashboard = () => {
                       borderRadius:
                         "12px",
                       background:
-                        "rgba(59,130,246,0.12)",
+                        "rgba(251,191,36,0.12)",
                       border:
-                        "1px solid rgba(59,130,246,0.22)",
+                        "1px solid rgba(251,191,36,0.22)",
                       display:
                         "flex",
                       alignItems:
@@ -1459,7 +1445,7 @@ const Dashboard = () => {
                       justifyContent:
                         "center",
                       color:
-                        "#60a5fa",
+                        "#fbbf24",
                       fontWeight:
                         "700",
                     }}
@@ -1484,7 +1470,7 @@ const Dashboard = () => {
                     <div
                       style={{
                         color:
-                          "#94a3b8",
+                          "#f5f5f5",
                         fontSize:
                           "14px",
                         lineHeight:
@@ -1507,7 +1493,7 @@ const Dashboard = () => {
         <div
           style={{
             background:
-              "linear-gradient(145deg, #172033, #111827)",
+              "linear-gradient(145deg, #262626, #1a1a1a)",
             border:
               "1px solid rgba(148,163,184,0.12)",
             borderRadius: "24px",
@@ -1535,9 +1521,9 @@ const Dashboard = () => {
             <div
               style={{
                 background:
-                  "rgba(59,130,246,0.1)",
+                  "rgba(251,191,36,0.1)",
                 border:
-                  "1px solid rgba(59,130,246,0.2)",
+                  "1px solid rgba(251,191,36,0.2)",
                 borderRadius:
                   "18px",
                 padding: "18px",
@@ -1546,7 +1532,7 @@ const Dashboard = () => {
               <div
                 style={{
                   color:
-                    "#93c5fd",
+                    "#fbbf24",
                   fontSize:
                     "13px",
                   marginBottom:
@@ -1657,7 +1643,7 @@ const Dashboard = () => {
               <p
                 style={{
                   color:
-                    "#94a3b8",
+                    "#f5f5f5",
                 }}
               >
                 Monitor all
@@ -1717,7 +1703,7 @@ const Dashboard = () => {
             <p
               style={{
                 color:
-                  "#94a3b8",
+                  "#f5f5f5",
               }}
             >
               Track workflow

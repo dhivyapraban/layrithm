@@ -61,9 +61,9 @@ const getActionColor = (action) => {
 
   return (
     colorMap[action] || {
-      bg: "rgba(96, 165, 250, 0.12)",
-      border: "rgba(96, 165, 250, 0.35)",
-      text: "#60a5fa",
+      bg: "rgba(250, 232, 96, 0.12)",
+      border: "rgba(250, 229, 96, 0.35)",
+      text: "#020202",
     }
   );
 };
@@ -184,13 +184,13 @@ const BlockDetails = () => {
           }}
         >
           <div>
-            <p style={{ color: "#60a5fa", fontWeight: 700, marginBottom: "6px" }}>
+            <p style={{ color: "#faeb60", fontWeight: 700, marginBottom: "6px" }}>
               Block History
             </p>
             <h1 style={{ fontSize: "30px", color: "#f8fafc", marginBottom: "8px" }}>
               {block?.name || "Block Details"}
             </h1>
-            <p style={{ color: "#94a3b8", fontSize: "14px" }}>
+            <p style={{ color: "#ffffff", fontSize: "14px" }}>
               Full activity timeline for this block.
             </p>
           </div>
@@ -199,9 +199,9 @@ const BlockDetails = () => {
             type="button"
             onClick={() => navigate("/dashboard")}
             style={{
-              background: "#1e293b",
+              background: "#171716",
               border: "1px solid rgba(148,163,184,0.25)",
-              color: "#e2e8f0",
+              color: "#ffffff",
               padding: "10px 14px",
               borderRadius: "12px",
             }}
@@ -217,7 +217,7 @@ const BlockDetails = () => {
               borderRadius: "18px",
               padding: "24px",
               color: "#cbd5e1",
-              background: "#111827",
+              background: "#00000000",
             }}
           >
             Loading block timeline...
@@ -239,9 +239,9 @@ const BlockDetails = () => {
             <div
               style={{
                 marginBottom: "20px",
-                border: "1px solid #263248",
+                border: "1px solid #484226",
                 borderRadius: "20px",
-                background: "linear-gradient(145deg,#131c30,#0f172a)",
+                background: "#111010",
                 padding: "18px",
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
@@ -273,9 +273,9 @@ const BlockDetails = () => {
 
             <div
               style={{
-                border: "1px solid #263248",
+                border: "1px solid #484626",
                 borderRadius: "20px",
-                background: "#111827",
+                background: "#0f0f0fb0",
                 padding: "24px",
               }}
             >
@@ -306,8 +306,8 @@ const BlockDetails = () => {
                               width: "12px",
                               height: "12px",
                               borderRadius: "999px",
-                              background: "#3b82f6",
-                              boxShadow: "0 0 0 4px rgba(59,130,246,0.25)",
+                              background: "#fffb00",
+                              boxShadow: "0 0 0 4px rgba(246, 224, 59, 0.25)",
                               marginTop: "6px",
                               zIndex: 2,
                             }}
@@ -320,7 +320,7 @@ const BlockDetails = () => {
                                 top: "20px",
                                 bottom: "-20px",
                                 width: "2px",
-                                background: "rgba(148,163,184,0.35)",
+                                background: "rgba(184, 182, 148, 0.35)",
                               }}
                             />
                           )}
@@ -332,7 +332,7 @@ const BlockDetails = () => {
                             border: "1px solid rgba(148,163,184,0.22)",
                             borderRadius: "14px",
                             padding: "14px 16px",
-                            background: "rgba(15,23,42,0.85)",
+                            background: "rgba(19, 19, 18, 0.69)",
                           }}
                         >
                           <div
