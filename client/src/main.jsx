@@ -19,59 +19,59 @@ ReactDOM.createRoot(
   <React.StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <Toaster
-          position="top-right"
-          reverseOrder={false}
-          toastOptions={{
-            duration: 3500,
+<Toaster
+  position="top-right"
+  reverseOrder={false}
+  toastOptions={{
+    duration: 3500,
 
-            style: {
-              background:
-                "#111827",
+    style: {
+      background:
+        "linear-gradient(135deg, #121212, #1a1a1a)",
 
-              color:
-                "#f8fafc",
+      color:
+        "#f8fafc",
 
-              border:
-                "1px solid rgba(148,163,184,0.15)",
+      border:
+        "1px solid rgba(245,158,11,0.35)",
 
-              borderRadius:
-                "16px",
+      borderRadius:
+        "16px",
 
-              padding:
-                "14px 16px",
+      padding:
+        "14px 16px",
 
-              fontSize:
-                "14px",
+      fontSize:
+        "14px",
 
-              fontWeight:
-                "500",
+      fontWeight:
+        "500",
 
-              boxShadow:
-                "0 10px 30px rgba(0,0,0,0.35)",
-            },
+      boxShadow:
+        "0 0 22px rgba(245,158,11,0.12)",
+    },
 
-            success: {
-              iconTheme: {
-                primary:
-                  "#22c55e",
+    success: {
+      iconTheme: {
+        primary:
+          "#22c55e",
 
-                secondary:
-                  "#ffffff",
-              },
-            },
+        secondary:
+          "#111111",
+      },
+    },
 
-            error: {
-              iconTheme: {
-                primary:
-                  "#ef4444",
+    error: {
+      iconTheme: {
+        primary:
+          "#ef4444",
 
-                secondary:
-                  "#ffffff",
-              },
-            },
-          }}
-        />
+        secondary:
+          "#111111",
+      },
+    },
+  }}
+/>
 
         <App />
       </AuthProvider>

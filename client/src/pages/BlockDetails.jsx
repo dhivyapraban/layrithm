@@ -184,7 +184,7 @@ const BlockDetails = () => {
           }}
         >
           <div>
-            <p style={{ color: "#faeb60", fontWeight: 700, marginBottom: "6px" }}>
+            <p style={{ color: "#fbbf24", fontWeight: 700, marginBottom: "6px" }}>
               Block History
             </p>
             <h1 style={{ fontSize: "30px", color: "#f8fafc", marginBottom: "8px" }}>
@@ -200,8 +200,8 @@ const BlockDetails = () => {
             onClick={() => navigate("/dashboard")}
             style={{
               background: "#171716",
-              border: "1px solid rgba(148,163,184,0.25)",
-              color: "#ffffff",
+              border: "1px solid #fbbf24",
+              color: "#fbbf24",
               padding: "10px 14px",
               borderRadius: "12px",
             }}
@@ -306,7 +306,7 @@ const BlockDetails = () => {
                               width: "12px",
                               height: "12px",
                               borderRadius: "999px",
-                              background: "#fffb00",
+                              background: "#fbbf24",
                               boxShadow: "0 0 0 4px rgba(246, 224, 59, 0.25)",
                               marginTop: "6px",
                               zIndex: 2,

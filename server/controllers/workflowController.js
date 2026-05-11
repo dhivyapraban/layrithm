@@ -86,6 +86,7 @@ exports.updateWorkflowStatus =
         newStatus;
 
       await block.save();
+      
 
       // update workflow history
 

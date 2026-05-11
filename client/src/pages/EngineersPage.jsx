@@ -61,7 +61,7 @@ const EngineersPage = () => {
           }}
         >
           <div>
-            <p style={{ color: "#fafa60d8", fontWeight: 700, marginBottom: "6px" }}>
+            <p style={{ color: "#fbbf24", fontWeight: 700, marginBottom: "6px" }}>
               Team
             </p>
             <h1 style={{ fontSize: "30px", color: "#ffffffd8", marginBottom: "8px" }}>
@@ -76,9 +76,9 @@ const EngineersPage = () => {
             type="button"
             onClick={() => navigate("/dashboard")}
             style={{
-              background: "#39d324ee",
-              border: "1px solid rgba(171, 180, 193, 0.25)",
-              color: "#000000c7",
+              background: "#171716",
+              border: "1px solid #fbbf24",
+              color: "#fbbf24",
               padding: "10px 14px",
               borderRadius: "12px",
             }}
@@ -139,14 +139,14 @@ const EngineersPage = () => {
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.background = "#2b29293f";
-                    e.currentTarget.style.borderColor = "#eaff00";
+                    e.currentTarget.style.borderColor = "#fbbf24";
                     e.currentTarget.style.transform = "translateY(-4px)";
                     e.currentTarget.style.boxShadow =
                       "0 12px 32px rgba(111, 113, 117, 0.15)";
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.background = "#2b29293f";
-                    e.currentTarget.style.borderColor = "#e6f63bc8";
+                    e.currentTarget.style.borderColor = "#fbbf24";
                     e.currentTarget.style.transform = "translateY(0)";
                     e.currentTarget.style.boxShadow = "none";
                   }}

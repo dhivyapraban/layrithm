@@ -48,7 +48,7 @@ exports.getManagerDashboard = async (
       await Approval.countDocuments(
         {
           status:
-            "pending",
+            "Review",
         }
       );
 

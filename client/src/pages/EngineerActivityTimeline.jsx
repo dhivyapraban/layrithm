@@ -194,7 +194,7 @@ const EngineerActivityTimeline = () => {
           }}
         >
           <div>
-            <p style={{ color: "#e6e60ef2", fontWeight: 700, marginBottom: "6px" }}>
+            <p style={{ color: "#fbbf24", fontWeight: 700, marginBottom: "6px" }}>
               Activity History
             </p>
             <h1 style={{ fontSize: "30px", color: "#ffffff", marginBottom: "8px" }}>
@@ -209,9 +209,9 @@ const EngineerActivityTimeline = () => {
             type="button"
             onClick={() => navigate(user?.role === "manager" ? "/engineers" : "/dashboard")}
             style={{
-              background: "#1b1b18",
-              border: "1px solid rgba(227, 232, 239, 0.25)",
-              color: "#e2e8f0",
+              background: "#171716",
+              border: "1px solid #fbbf24",
+              color: "#fbbf24",
               padding: "10px 14px",
               borderRadius: "12px",
             }}
@@ -436,7 +436,7 @@ const EngineerActivityTimeline = () => {
                             border: "1px solid rgba(148,163,184,0.22)",
                             borderRadius: "14px",
                             padding: "14px 16px",
-                            background: "rgba(15,23,42,0.85)",
+                            background: "#171716",
                           }}
                         >
                           <div

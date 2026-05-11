@@ -14,7 +14,7 @@ const Login = () => {
         overflow: "hidden",
 
         background:
-          "radial-gradient(circle at top left, #0f1b3d 0%, #020617 45%, #01030b 100%)",
+          "linear-gradient(135deg, #050505, #0b0f14, #111827)",
 
         display: "flex",
 
@@ -52,13 +52,13 @@ const Login = () => {
             "hidden",
 
           background:
-            "rgba(8,15,35,0.92)",
+            "linear-gradient(135deg, #0b0f14, #111827)",
 
           border:
-            "1px solid rgba(148,163,184,0.12)",
+            "1px solid rgba(245,158,11,0.12)",
 
           boxShadow:
-            "0 30px 80px rgba(0,0,0,0.55)",
+            "0 30px 80px rgba(0,0,0,0.65)",
 
           backdropFilter:
             "blur(18px)",
@@ -77,7 +77,7 @@ const Login = () => {
               "hidden",
 
             background:
-              "#050b18",
+              "#050505",
           }}
         >
           {/* IMAGE */}
@@ -112,7 +112,10 @@ const Login = () => {
               inset: 0,
 
               background:
-                "linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2))",
+                "linear-gradient(to bottom right, rgba(0,0,0,0.72), rgba(17,24,39,0.82))",
+
+              boxShadow:
+                "inset 0 0 120px rgba(245,158,11,0.05)",
             }}
           />
 
@@ -149,10 +152,10 @@ const Login = () => {
                   "999px",
 
                 background:
-                  "rgba(37,99,235,0.18)",
+                  "rgba(245,158,11,0.12)",
 
                 border:
-                  "1px solid rgba(59,130,246,0.3)",
+                  "1px solid rgba(245,158,11,0.25)",
 
                 marginBottom:
                   "26px",
@@ -172,7 +175,7 @@ const Login = () => {
                     "600",
 
                   color:
-                    "#dbeafe",
+                    "#fbbf24",
                 }}
               >
                 Semiconductor Workflow Intelligence
@@ -236,7 +239,7 @@ const Login = () => {
               "520px",
 
             background:
-              "linear-gradient(180deg, rgba(10,15,30,0.98), rgba(6,10,20,0.98))",
+              "linear-gradient(180deg, #0b0f14, #111827)",
 
             display: "flex",
 
@@ -267,7 +270,7 @@ const Login = () => {
                 "50%",
 
               background:
-                "rgba(37,99,235,0.15)",
+                "rgba(245,158,11,0.12)",
 
               filter:
                 "blur(100px)",
@@ -290,10 +293,10 @@ const Login = () => {
               width: "100%",
 
               background:
-                "rgba(15,23,42,0.82)",
+                "linear-gradient(135deg, #0b0f14, #111827)",
 
               border:
-                "1px solid rgba(148,163,184,0.12)",
+                "1px solid rgba(245,158,11,0.14)",
 
               borderRadius:
                 "32px",
@@ -305,7 +308,7 @@ const Login = () => {
                 "blur(18px)",
 
               boxShadow:
-                "0 20px 60px rgba(0,0,0,0.4)",
+                "0 0 30px rgba(245,158,11,0.08)",
             }}
           >
             {/* LOGO */}
@@ -377,7 +380,7 @@ const Login = () => {
                 width: "100%",
 
                 border:
-                  "none",
+                  "1px solid rgba(255,255,255,0.08)",
 
                 borderRadius:
                   "20px",
@@ -386,10 +389,10 @@ const Login = () => {
                   "20px",
 
                 background:
-                  "linear-gradient(135deg, #2563eb, #3b82f6)",
+                  "linear-gradient(135deg, #f59e0b, #fbbf24)",
 
                 color:
-                  "white",
+                  "#111111",
 
                 fontSize:
                   "20px",
@@ -412,7 +415,7 @@ const Login = () => {
                 gap: "14px",
 
                 boxShadow:
-                  "0 18px 40px rgba(37,99,235,0.35)",
+                  "0 0 18px rgba(245,158,11,0.25)",
 
                 transition:
                   "0.25s ease",
