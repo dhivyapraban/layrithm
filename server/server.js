@@ -14,6 +14,14 @@ const { init } = require("./socket");
 
 init(server, sessionMiddleware);
 
+// start monthly capacity reset scheduler
+try {
+  const { scheduleMonthlyReset } = require("./services/capacityService");
+  scheduleMonthlyReset();
+} catch (err) {
+  console.warn("Capacity service failed to start:", err.message);
+}
+
 server.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
