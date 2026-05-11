@@ -43,9 +43,9 @@ exports.getManagerDashboard = async (
         0
       );
 
-    // pending approvals
+    // pending approvals (blocks in Review stage)
     const pendingApprovals =
-      await Approval.countDocuments(
+      await Block.countDocuments(
         {
           status:
             "Review",

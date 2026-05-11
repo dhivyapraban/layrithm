@@ -16,9 +16,8 @@ const workflowStages = [
 
   {
     title: "DRC",
-    icon: drcIcon,
+    icon: "🔍",
     color: "#fbbf24",
-    isImage: true,
   },
 
   {
@@ -149,8 +148,8 @@ const KanbanBoard = ({
                         src={stage.icon}
                         alt={stage.title}
                         style={{
-                          width: "40px",
-                          height: "40px",
+                          width: "70px",
+                          height: "70px",
                           objectFit: "contain",
                         }}
                       />
