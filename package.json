@@ -1,0 +1,12 @@
+{
+  "name": "layrithm",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "postinstall": "cd server && npm install && cd ../client && npm install",
+    "start": "concurrently \"npm start --prefix server\" \"npm start --prefix client\""
+  },
+  "dependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
