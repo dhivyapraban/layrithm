@@ -6,6 +6,7 @@ import {
   BarChart3,
   LogOut,
   ShieldCheck,
+  Clock3,
 } from "lucide-react";
 import { useContext } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -29,6 +30,12 @@ const navItems = [
     name: "Workflow",
     icon: GitBranch,
     target: "workflow-section",
+  },
+
+  {
+    name: "Your History",
+    icon: Clock3,
+    target: "/history",
   },
 
   {
@@ -227,7 +234,16 @@ const Sidebar = () => {
                   ? "Workflow Board"
                   : item.name;
 
-              const handleClick = () => {
+              const handleClick = (e) => {
+                if (e && e.preventDefault) e.preventDefault();
+                if (e && e.stopPropagation) e.stopPropagation();
+
+                // Direct route targets (start with '/') should navigate directly
+                if (item.target && typeof item.target === 'string' && item.target.startsWith('/')) {
+                  navigate(item.target);
+                  return;
+                }
+
                 if (item.name === "Engineers") {
                   navigate("/engineers");
                 } else if (item.name === "Analytics") {
@@ -247,10 +263,11 @@ const Sidebar = () => {
 
               return (
                 <button
+                  type="button"
                   key={
                     item.name
                   }
-                  onClick={handleClick}
+                  onClick={(e) => handleClick(e)}
                   className="sidebar-link"
                   style={{
                     textDecoration:

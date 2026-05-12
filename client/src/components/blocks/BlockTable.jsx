@@ -55,8 +55,19 @@ const BlockTable = ({
   const { user } =
     useContext(AuthContext);
 
-  const canViewBlock =
-    () => user?.role === "manager";
+  const canViewBlock = (block) => {
+    if (!user) return false;
+
+    if (user.role === "manager") return true;
+
+    if (user.role === "engineer") {
+      const assigned = block?.assignedEngineer;
+      const assignedId = assigned?._id || assigned;
+      return String(assignedId) === String(user._id);
+    }
+
+    return false;
+  };
 
   return (
     <div className="table-container">
@@ -109,58 +120,33 @@ const BlockTable = ({
 
                   return (
                     <tr
+                      onClick={() => {
+                        if (canViewBlock(block)) {
+                          navigate(`/blocks/${block._id}`);
+                        }
+                      }}
                       key={
                         block._id
                       }
 
-                      onClick={() => {
-                        if (canViewBlock()) {
-                          navigate(
-                            `/blocks/${block._id}`
-                          );
-                        }
-                      }}
-
                       style={{
-                        background:
-                          isOverdue
-                            ? "rgba(239,68,68,0.05)"
-                            : isCritical
-                            ? "rgba(220,38,38,0.04)"
-                            : "transparent",
+                        background: isOverdue ? "rgba(239,68,68,0.05)" : isCritical ? "rgba(220,38,38,0.04)" : "transparent",
 
-                        borderLeft:
-                          isOverdue
-                            ? "4px solid #ef4444"
-                            : isCritical
-                            ? "4px solid #dc2626"
-                            : "4px solid transparent",
+                        borderLeft: isOverdue ? "4px solid #ef4444" : isCritical ? "4px solid #dc2626" : "4px solid transparent",
 
-                        transition:
-                          "all 0.25s ease",
+                        transition: "all 0.25s ease",
 
-                        cursor:
-                          canViewBlock(
-                          )
-                            ? "pointer"
-                            : "default",
+                        cursor: canViewBlock(block) ? "pointer" : "default",
 
-                        opacity:
-                          canViewBlock(
-                          )
-                            ? 1
-                            : 1,
+                        opacity: 1,
                       }}
-                    >
-                      {/* BLOCK INFO */}
-
-                      <td
-                        style={{
-                          minWidth:
-                            "280px",
-                        }}
                       >
-                        <div
+                        <td
+                          style={{
+                            minWidth: "280px",
+                          }}
+                        >
+                          <div
                           style={{
                             display:
                               "flex",
@@ -308,11 +294,7 @@ const BlockTable = ({
                               gap: "6px",
                             }}
                           >
-                            {canViewBlock(
-                              block
-                            )
-                              ? "View details"
-                              : "Restricted"}
+                            {canViewBlock(block) ? "View details" : "Restricted"}
                             {" • "}
                             {
                               block.type

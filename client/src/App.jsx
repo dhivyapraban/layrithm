@@ -58,6 +58,15 @@ function App() {
       />
 
       <Route
+        path="/history"
+        element={
+          <ProtectedRoute>
+            <EngineerActivityTimeline />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
         path="*"
         element={
           <Navigate to="/" />

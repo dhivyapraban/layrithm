@@ -20,9 +20,7 @@ exports.logoutUser = (req, res) => {
 
       res.clearCookie("connect.sid");
 
-      res.redirect(
-        "http://localhost:5173"
-      );
+      res.redirect("http://localhost:5173");
     });
   });
 };

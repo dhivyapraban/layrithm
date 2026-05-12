@@ -1,6 +1,7 @@
 const User = require("../models/User");
 const UserHistory = require("../models/UserHistory");
 const Block = require("../models/Block");
+const Assignment = require("../models/Assignment");
 
 exports.getEngineers =
   async (req, res) => {
@@ -44,8 +45,36 @@ exports.getUserHistory = async (req, res) => {
       });
     }
 
-    const assignedBlocks = await Block.find({
+    let assignedBlocks = await Block.find({
       assignedEngineer: userId,
+    })
+      .populate("createdBy", "name email")
+      .sort({ updatedAt: -1 });
+
+    // Attach assignedBy info from Assignment records when available
+    try {
+      const assignments = await Assignment.find({
+        engineer: userId,
+        block: { $in: assignedBlocks.map((b) => b._id) },
+      }).populate("assignedBy", "name email");
+
+      const assignedByMap = {};
+      assignments.forEach((a) => {
+        if (a.block) assignedByMap[a.block.toString()] = a.assignedBy || null;
+      });
+
+      assignedBlocks = assignedBlocks.map((b) => {
+        const obj = b.toObject ? b.toObject() : b;
+        obj.assignedBy = assignedByMap[b._id.toString()] || null;
+        return obj;
+      });
+    } catch (err) {
+      // continue without assignedBy if lookup fails
+    }
+
+    // Also include blocks created by this user (useful for manager view)
+    const createdBlocks = await Block.find({
+      createdBy: userId,
     })
       .populate("createdBy", "name email")
       .sort({ updatedAt: -1 });
@@ -57,6 +86,7 @@ exports.getUserHistory = async (req, res) => {
     res.status(200).json({
       user,
       assignedBlocks,
+      createdBlocks,
       history,
     });
   } catch (error) {

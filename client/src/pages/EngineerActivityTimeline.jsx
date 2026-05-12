@@ -1,5 +1,5 @@
 import { useEffect, useCallback, useState, useContext } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
 
 import DashboardLayout from "../components/common/DashboardLayout";
 import { AuthContext } from "../context/AuthContext";
@@ -137,6 +137,7 @@ const EngineerActivityTimeline = () => {
   const navigate = useNavigate();
   const { engineerId } = useParams();
   const { user } = useContext(AuthContext);
+  const location = useLocation();
 
   const [engineer, setEngineer] = useState(null);
   const [assignedBlocks, setAssignedBlocks] = useState([]);
@@ -144,32 +145,77 @@ const EngineerActivityTimeline = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // Normalize assigned blocks (handle both block objects and assignment objects)
+  const normalizedAssigned = assignedBlocks.map((item) => (item && item.block ? item.block : item));
+
+  // Split assigned vs completed blocks (for engineers)
+  const assignedNow = normalizedAssigned.filter((b) => b && b.status !== "Completed");
+  const completedBlocks = normalizedAssigned.filter((b) => b && b.status === "Completed");
+
+  // Determine whether manager is viewing another engineer's history
+  const isViewingAnotherEngineer = Boolean(engineerId && user?.role === "manager" && user._id !== engineerId);
+
+  // Filter timeline based on context:
+  // - If a manager is viewing another engineer, show that engineer's stage updates
+  // - If viewing own manager history, show manager actions
+  // - Engineers see their own stage updates
+  const visibleHistory = isViewingAnotherEngineer
+    ? history.filter((e) => e.action === "STAGE_UPDATED")
+    : (user?.role === "manager"
+      ? history.filter((e) => ["BLOCK_CREATED", "BLOCK_ASSIGNED", "BLOCK_APPROVED", "BLOCK_REJECTED"].includes(e.action))
+      : history.filter((e) => e.action === "STAGE_UPDATED"));
+
   const fetchHistory = useCallback(async () => {
     try {
       setLoading(true);
 
-      // Access control check on frontend
-      if (user?.role === "engineer" && user._id !== engineerId) {
+      // Determine which user's history to fetch: route param takes precedence, otherwise use signed-in user (for /history)
+      const targetId = engineerId || user?._id;
+
+      if (!targetId) {
+        setError("No user specified");
+        setLoading(false);
+        return;
+      }
+
+      // Access control: engineers can only view their own history
+      if (user?.role === "engineer" && user._id !== targetId) {
         setError("You can only view your own activity history");
         setLoading(false);
         return;
       }
 
-      const data = await getUserHistory(engineerId);
+      const data = await getUserHistory(targetId);
 
-      setEngineer(data.user);
-      setAssignedBlocks(data.assignedBlocks || []);
+      // When visiting /history (no param), prefer the client-side user object
+      setEngineer(data.user || (user && { name: user.name, email: user.email, _id: user._id }));
+      // For managers, include blocks they created as well as any assigned blocks
+      if (user?.role === "manager") {
+        const assigned = data.assignedBlocks || [];
+        const created = data.createdBlocks || [];
+        // Merge and dedupe by _id
+        const combinedMap = {};
+        assigned.concat(created).forEach((b) => {
+          if (!b || !b._id) return;
+          combinedMap[b._id] = b;
+        });
+
+        const combined = Object.values(combinedMap);
+        setAssignedBlocks(combined);
+      } else {
+        setAssignedBlocks(data.assignedBlocks || []);
+      }
       setHistory(data.history || []);
       setError("");
     } catch (err) {
       const status = err?.response?.status;
 
       if (status === 403) {
-        setError("You are not authorized to view this engineer's history");
+        setError("You are not authorized to view this user's history");
       } else if (status === 404) {
-        setError("Engineer not found");
+        setError("User not found");
       } else {
-        setError("Failed to load engineer history");
+        setError("Failed to load user history");
       }
     } finally {
       setLoading(false);
@@ -177,6 +223,7 @@ const EngineerActivityTimeline = () => {
   }, [engineerId, user]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchHistory();
   }, [fetchHistory]);
 
@@ -257,118 +304,249 @@ const EngineerActivityTimeline = () => {
               <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", flexWrap: "wrap", marginBottom: "18px" }}>
                 <div>
                   <h2 style={{ fontSize: "22px", marginBottom: "8px", color: "#f8fafc" }}>
-                    Assigned Blocks
+                    {user?.role === "manager" ? "Blocks Created & Assigned" : "Assigned Blocks"}
                   </h2>
                   <p style={{ color: "#939699", fontSize: "14px" }}>
-                    Blocks currently assigned to this engineer.
+                    {user?.role === "manager" 
+                      ? "All blocks you created and assigned to engineers."
+                      : "Blocks currently assigned to you."}
                   </p>
                 </div>
                 <div style={{ color: "#fbbf24", fontWeight: 700, alignSelf: "center" }}>
-                  {assignedBlocks.length} total
+                  {normalizedAssigned.length} total
                 </div>
               </div>
 
-              {assignedBlocks.length === 0 ? (
+              {normalizedAssigned.length === 0 ? (
                 <p style={{ color: "#c2cad4" }}>No blocks assigned yet.</p>
               ) : (
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "14px" }}>
-                  {assignedBlocks.map((block) => {
-                    const statusColors = getBlockStatusColor(block.status);
+                <>
+                  {user?.role === "engineer" && assignedNow.length > 0 && (
+                    <div style={{ marginBottom: "20px" }}>
+                      <h3 style={{ color: "#fbbf24", marginBottom: "12px", fontSize: "16px" }}>Currently Assigned</h3>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "14px" }}>
+                        {assignedNow.map((block) => {
+                          const statusColors = getBlockStatusColor(block.status);
+                          return (
+                            <div
+                              key={block._id}
+                              role="button"
+                              tabIndex={0}
+                              onClick={() =>
+                                navigate(`/blocks/${block._id}`, {
+                                  state: { from: location.pathname || `/engineers/${engineerId || user?._id}/history` },
+                                })
+                              }
+                              onKeyDown={(event) => {
+                                if (event.key === "Enter" || event.key === " ") {
+                                  event.preventDefault();
+                                  navigate(`/blocks/${block._id}`, {
+                                    state: { from: location.pathname || `/engineers/${engineerId || user?._id}/history` },
+                                  });
+                                }
+                              }}
+                              style={{
+                                border: "1px solid rgba(210, 198, 19, 0.18)",
+                                borderRadius: "16px",
+                                background: "rgba(17, 18, 18, 0.7)",
+                                padding: "16px",
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: "12px",
+                                cursor: "pointer",
+                                transition: "transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease",
+                              }}
+                              onMouseEnter={(event) => {
+                                event.currentTarget.style.borderColor = "rgba(251,191,36,0.45)";
+                                event.currentTarget.style.transform = "translateY(-2px)";
+                                event.currentTarget.style.boxShadow = "0 12px 28px rgba(42, 38, 15, 0.35)";
+                              }}
+                              onMouseLeave={(event) => {
+                                event.currentTarget.style.borderColor = "rgba(184, 181, 148, 0.18)";
+                                event.currentTarget.style.transform = "translateY(0)";
+                                event.currentTarget.style.boxShadow = "none";
+                              }}
+                            >
+                              <div style={{ display: "flex", justifyContent: "space-between", gap: "10px", alignItems: "flex-start" }}>
+                                <div>
+                                  <p style={{ color: "#f8fafc", fontWeight: 700, fontSize: "16px", marginBottom: "4px" }}>
+                                    {block.name}
+                                  </p>
+                                  <p style={{ color: "#dfe3e9", fontSize: "12px" }}>
+                                    {block.type} · {block.complexity}
+                                  </p>
+                                </div>
 
-                    return (
-                      <div
-                        key={block._id}
-                        role="button"
-                        tabIndex={0}
-                        onClick={() =>
-                          navigate(`/blocks/${block._id}`, {
-                            state: {
-                              from: `/engineers/${engineerId}/history`,
-                            },
-                          })
-                        }
-                        onKeyDown={(event) => {
-                          if (event.key === "Enter" || event.key === " ") {
-                            event.preventDefault();
-                            navigate(`/blocks/${block._id}`, {
-                              state: {
-                                from: `/engineers/${engineerId}/history`,
-                              },
-                            });
-                          }
-                        }}
-                        style={{
-                          border: "1px solid rgba(210, 198, 19, 0.18)",
-                          borderRadius: "16px",
-                          background: "rgba(17, 18, 18, 0.7)",
-                          padding: "16px",
-                          display: "flex",
-                          flexDirection: "column",
-                          gap: "12px",
-                          cursor: "pointer",
-                          transition: "transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease",
-                        }}
-                        onMouseEnter={(event) => {
-                          event.currentTarget.style.borderColor = "rgba(251,191,36,0.45)";
-                          event.currentTarget.style.transform = "translateY(-2px)";
-                          event.currentTarget.style.boxShadow = "0 12px 28px rgba(42, 38, 15, 0.35)";
-                        }}
-                        onMouseLeave={(event) => {
-                          event.currentTarget.style.borderColor = "rgba(184, 181, 148, 0.18)";
-                          event.currentTarget.style.transform = "translateY(0)";
-                          event.currentTarget.style.boxShadow = "none";
-                        }}
-                      >
-                        <div style={{ display: "flex", justifyContent: "space-between", gap: "10px", alignItems: "flex-start" }}>
-                          <div>
-                            <p style={{ color: "#f8fafc", fontWeight: 700, fontSize: "16px", marginBottom: "4px" }}>
-                              {block.name}
-                            </p>
-                            <p style={{ color: "#dfe3e9", fontSize: "12px" }}>
-                              {block.type} · {block.complexity}
-                            </p>
-                          </div>
+                                <span style={{ fontSize: "12px", fontWeight: 700, color: statusColors.text, background: statusColors.bg, border: `1px solid ${statusColors.border}`, borderRadius: "999px", padding: "4px 10px", whiteSpace: "nowrap" }}>
+                                  {blockStatusLabelMap[block.status] || block.status || "Unknown"}
+                                </span>
+                              </div>
 
-                          <span
+                              <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "10px", color: "#cbd5e1", fontSize: "13px" }}>
+                                <div>
+                                  <div style={{ color: "#94a3b8", fontSize: "12px", marginBottom: "4px" }}>Estimated Hours</div>
+                                  <div>{block.baseHours || "-"}h</div>
+                                </div>
+                                <div>
+                                  <div style={{ color: "#94a3b8", fontSize: "12px", marginBottom: "4px" }}>Due</div>
+                                  <div>{formatAssignedDate(block.deadline)}</div>
+                                </div>
+                              </div>
+
+                              {block.description && (
+                                <p style={{ color: "#cbd5e1", fontSize: "13px", lineHeight: 1.6 }}>
+                                  {block.description}
+                                </p>
+                              )}
+
+                              {block.assignedBy && (
+                                <div style={{ paddingTop: "8px", borderTop: "1px solid rgba(148,163,184,0.1)" }}>
+                                  <p style={{ color: "#94a3b8", fontSize: "12px", marginBottom: "4px" }}>Assigned by:</p>
+                                  <p style={{ color: "#cbd5e1", fontSize: "13px" }}>{block.assignedBy.name || block.assignedBy}</p>
+                                </div>
+                              )}
+
+                              <p style={{ color: "#fbbf24", fontSize: "12px", fontWeight: 700 }}>
+                                View block details →
+                              </p>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {user?.role === "engineer" && completedBlocks.length > 0 && (
+                    <div style={{ marginBottom: "20px" }}>
+                      <h3 style={{ color: "#22c55e", marginBottom: "12px", fontSize: "16px" }}>Completed</h3>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "14px" }}>
+                        {completedBlocks.map((block) => {
+                          const statusColors = getBlockStatusColor(block.status);
+                          return (
+                            <div
+                              key={block._id}
+                              role="button"
+                              tabIndex={0}
+                              onClick={() => navigate(`/blocks/${block._id}`, { state: { from: location.pathname || `/engineers/${engineerId || user?._id}/history` } })}
+                              onKeyDown={(event) => {
+                                if (event.key === "Enter" || event.key === " ") {
+                                  event.preventDefault();
+                                  navigate(`/blocks/${block._id}`, { state: { from: location.pathname || `/engineers/${engineerId || user?._id}/history` } });
+                                }
+                              }}
+                              style={{ border: "1px solid rgba(210, 198, 19, 0.18)", borderRadius: "16px", background: "rgba(17, 18, 18, 0.7)", padding: "16px", cursor: "pointer" }}
+                            >
+                              <div style={{ display: "flex", justifyContent: "space-between", gap: "10px", alignItems: "flex-start" }}>
+                                <div>
+                                  <p style={{ color: "#f8fafc", fontWeight: 700, fontSize: "16px", marginBottom: "4px" }}>{block.name}</p>
+                                  <p style={{ color: "#dfe3e9", fontSize: "12px" }}>{block.type} · {block.complexity}</p>
+                                </div>
+                                <span style={{ fontSize: "12px", fontWeight: 700, color: statusColors.text, background: statusColors.bg, border: `1px solid ${statusColors.border}`, borderRadius: "999px", padding: "4px 10px", whiteSpace: "nowrap" }}>
+                                  {blockStatusLabelMap[block.status] || block.status || "Unknown"}
+                                </span>
+                              </div>
+                              <div style={{ color: "#cbd5e1", fontSize: "13px", marginTop: "8px" }}>{block.description}</div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {user?.role === "manager" && (
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "14px" }}>
+                      {normalizedAssigned.map((block) => {
+                        const statusColors = getBlockStatusColor(block.status);
+                        return (
+                          <div
+                            key={block._id}
+                            role="button"
+                            tabIndex={0}
+                            onClick={() =>
+                              navigate(`/blocks/${block._id}`, {
+                                state: { from: location.pathname || `/engineers/${engineerId || user?._id}/history` },
+                              })
+                            }
+                              onKeyDown={(event) => {
+                                if (event.key === "Enter" || event.key === " ") {
+                                  event.preventDefault();
+                                  navigate(`/blocks/${block._id}`, {
+                                    state: { from: location.pathname || `/engineers/${engineerId || user?._id}/history` },
+                                  });
+                                }
+                              }}
                             style={{
-                              fontSize: "12px",
-                              fontWeight: 700,
-                              color: statusColors.text,
-                              background: statusColors.bg,
-                              border: `1px solid ${statusColors.border}`,
-                              borderRadius: "999px",
-                              padding: "4px 10px",
-                              whiteSpace: "nowrap",
+                              border: "1px solid rgba(210, 198, 19, 0.18)",
+                              borderRadius: "16px",
+                              background: "rgba(17, 18, 18, 0.7)",
+                              padding: "16px",
+                              display: "flex",
+                              flexDirection: "column",
+                              gap: "12px",
+                              cursor: "pointer",
+                              transition: "transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease",
+                            }}
+                            onMouseEnter={(event) => {
+                              event.currentTarget.style.borderColor = "rgba(251,191,36,0.45)";
+                              event.currentTarget.style.transform = "translateY(-2px)";
+                              event.currentTarget.style.boxShadow = "0 12px 28px rgba(42, 38, 15, 0.35)";
+                            }}
+                            onMouseLeave={(event) => {
+                              event.currentTarget.style.borderColor = "rgba(184, 181, 148, 0.18)";
+                              event.currentTarget.style.transform = "translateY(0)";
+                              event.currentTarget.style.boxShadow = "none";
                             }}
                           >
-                            {blockStatusLabelMap[block.status] || block.status || "Unknown"}
-                          </span>
-                        </div>
+                            <div style={{ display: "flex", justifyContent: "space-between", gap: "10px", alignItems: "flex-start" }}>
+                              <div>
+                                <p style={{ color: "#f8fafc", fontWeight: 700, fontSize: "16px", marginBottom: "4px" }}>
+                                  {block.name}
+                                </p>
+                                <p style={{ color: "#dfe3e9", fontSize: "12px" }}>
+                                  {block.type} · {block.complexity}
+                                </p>
+                              </div>
 
-                        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "10px", color: "#cbd5e1", fontSize: "13px" }}>
-                          <div>
-                            <div style={{ color: "#94a3b8", fontSize: "12px", marginBottom: "4px" }}>Estimated Hours</div>
-                            <div>{block.baseHours || "-"}h</div>
+                              <span style={{ fontSize: "12px", fontWeight: 700, color: statusColors.text, background: statusColors.bg, border: `1px solid ${statusColors.border}`, borderRadius: "999px", padding: "4px 10px", whiteSpace: "nowrap" }}>
+                                {blockStatusLabelMap[block.status] || block.status || "Unknown"}
+                              </span>
+                            </div>
+
+                            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "10px", color: "#cbd5e1", fontSize: "13px" }}>
+                              <div>
+                                <div style={{ color: "#94a3b8", fontSize: "12px", marginBottom: "4px" }}>Estimated Hours</div>
+                                <div>{block.baseHours || "-"}h</div>
+                              </div>
+                              <div>
+                                <div style={{ color: "#94a3b8", fontSize: "12px", marginBottom: "4px" }}>Due</div>
+                                <div>{formatAssignedDate(block.deadline)}</div>
+                              </div>
+                            </div>
+
+                            {block.description && (
+                              <p style={{ color: "#cbd5e1", fontSize: "13px", lineHeight: 1.6 }}>
+                                {block.description}
+                              </p>
+                            )}
+
+                            {block.assignedTo && (
+                              <div style={{ paddingTop: "8px", borderTop: "1px solid rgba(148,163,184,0.1)" }}>
+                                <p style={{ color: "#94a3b8", fontSize: "12px", marginBottom: "4px" }}>Assigned to:</p>
+                                <p style={{ color: "#fbbf24", fontWeight: 600, fontSize: "13px" }}>
+                                  {block.assignedTo.name || block.assignedTo}
+                                </p>
+                              </div>
+                            )}
+
+                            <p style={{ color: "#fbbf24", fontSize: "12px", fontWeight: 700 }}>
+                              View block details →
+                            </p>
                           </div>
-                          <div>
-                            <div style={{ color: "#94a3b8", fontSize: "12px", marginBottom: "4px" }}>Due</div>
-                            <div>{formatAssignedDate(block.deadline)}</div>
-                          </div>
-                        </div>
-
-                        {block.description && (
-                          <p style={{ color: "#cbd5e1", fontSize: "13px", lineHeight: 1.6 }}>
-                            {block.description}
-                          </p>
-                        )}
-
-                        <p style={{ color: "#fbbf24", fontSize: "12px", fontWeight: 700 }}>
-                          View block timeline logs →
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </>
               )}
             </div>
 
@@ -381,15 +559,24 @@ const EngineerActivityTimeline = () => {
               }}
             >
               <h2 style={{ fontSize: "22px", marginBottom: "18px", color: "#f8fafc" }}>
-                Timeline
+                {user?.role === "manager" ? "Management Activity" : "Stage Update History"}
               </h2>
 
-              {history.length === 0 ? (
+              {visibleHistory.length === 0 ? (
                 <p style={{ color: "#94a3b8" }}>No activity recorded yet.</p>
               ) : (
-                <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-                  {history.map((event, index) => {
-                    const isLast = index === history.length - 1;
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "18px",
+                    maxHeight: "560px",
+                    overflowY: "auto",
+                    paddingRight: "10px",
+                  }}
+                >
+                  {visibleHistory.map((event, index) => {
+                    const isLast = index === visibleHistory.length - 1;
                     const colors = getActionColor(event.action);
 
                     return (

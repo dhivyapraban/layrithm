@@ -4,7 +4,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
 
 import DashboardLayout from "../components/common/DashboardLayout";
 import socket from "../socket";
@@ -75,6 +75,7 @@ const normalizeTimelineText = (text = "") => {
 const BlockDetails = () => {
   const navigate = useNavigate();
   const { blockId } = useParams();
+  const location = useLocation();
 
   const [block, setBlock] = useState(null);
   const [history, setHistory] = useState([]);
@@ -128,7 +129,11 @@ const BlockDetails = () => {
     );
 
   useEffect(() => {
-    fetchDetails();
+    const init = async () => {
+      await fetchDetails();
+    };
+
+    init();
   }, [fetchDetails]);
 
   useEffect(() => {
@@ -197,7 +202,15 @@ const BlockDetails = () => {
 
           <button
             type="button"
-            onClick={() => navigate("/dashboard")}
+            onClick={() => {
+              const from = location?.state?.from;
+
+              if (from) {
+                navigate(from);
+              } else {
+                navigate("/dashboard");
+              }
+            }}
             style={{
               background: "#171716",
               border: "1px solid #fbbf24",
@@ -286,7 +299,16 @@ const BlockDetails = () => {
               {timelineEvents.length === 0 ? (
                 <p style={{ color: "#94a3b8" }}>No activity recorded yet.</p>
               ) : (
-                <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "18px",
+                    maxHeight: "560px",
+                    overflowY: "auto",
+                    paddingRight: "10px",
+                  }}
+                >
                   {timelineEvents.map((event, index) => {
                     const userName = event?.user?.name || "System";
                     const isLast = index === timelineEvents.length - 1;

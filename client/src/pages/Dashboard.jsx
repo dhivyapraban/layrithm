@@ -80,10 +80,14 @@ const Dashboard = () => {
     }, []);
 
   useEffect(() => {
-    if (user) {
-      fetchDashboard();
-      fetchBlocks();
-    }
+    if (!user) return;
+
+    const init = async () => {
+      await fetchDashboard();
+      await fetchBlocks();
+    };
+
+    init();
   }, [user, fetchDashboard, fetchBlocks]);
 
   useEffect(() => {
@@ -138,7 +142,7 @@ const Dashboard = () => {
       socket.off("activityUpdated", handleActivity);
       socket.off("workloadUpdated");
     };
-  }, [user, fetchDashboard]);
+  }, [user, fetchDashboard, fetchBlocks]);
 
   if (!user) {
     return (
@@ -153,14 +157,18 @@ const Dashboard = () => {
     );
   }
 
-  const filteredBlocks =
-    blocks.filter((block) =>
-      block.name
-        .toLowerCase()
-        .includes(
-          search.toLowerCase()
-        )
-    );
+  let filteredBlocks = blocks.filter((block) =>
+    block.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  // If the signed-in user is an engineer, only show blocks assigned to them
+  if (user.role === "engineer") {
+    filteredBlocks = filteredBlocks.filter((block) => {
+      const assigned = block.assignedEngineer;
+      const assignedId = assigned?._id || assigned;
+      return String(assignedId) === String(user._id);
+    });
+  }
 
     const getLoadColor = (
   utilization
