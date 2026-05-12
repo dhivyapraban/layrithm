@@ -183,7 +183,46 @@ const Sidebar = () => {
                 "6px",
             }}
           >
-            ⚡ LAYRITHM
+            <div
+  style={{
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+  }}
+>
+  <img
+    src="/logo.png"
+    alt="LAYRITHM"
+    style={{
+      width: "34px",
+      height: "34px",
+      objectFit: "contain",
+    }}
+  />
+
+  <div>
+    <h1
+      style={{
+        fontSize: "20px",
+        fontWeight: "800",
+        color: "#ffffff",
+        margin: 0,
+      }}
+    >
+      LAYRITHM
+    </h1>
+
+    <p
+      style={{
+        margin: 0,
+        fontSize: "11px",
+        color: "#9ca3af",
+      }}
+    >
+      Workflow Intelligence
+    </p>
+  </div>
+</div>
           </h1>
 
           <p

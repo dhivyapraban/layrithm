@@ -164,7 +164,15 @@ const Login = () => {
                   "blur(10px)",
               }}
             >
-              <span>⚡</span>
+              <img
+  src="/logo.png"
+  alt="LAYRITHM"
+  style={{
+    width: "28px",
+    height: "28px",
+    objectFit: "contain",
+  }}
+/>
 
               <span
                 style={{
@@ -198,6 +206,9 @@ const Login = () => {
 
                 maxWidth:
                   "800px",
+
+                letterSpacing:
+                  "1px",
               }}
             >
               Analog Layout
@@ -322,17 +333,18 @@ const Login = () => {
                   "42px",
               }}
             >
-              <div
-                style={{
-                  fontSize:
-                    "68px",
-
-                  marginBottom:
-                    "18px",
-                }}
-              >
-                ⚡
-              </div>
+              <img
+  src="/logo.png"
+  alt="LAYRITHM"
+  style={{
+    width: "140px",
+    height: "140px",
+    objectFit: "contain",
+    marginBottom: "10px",
+    filter:
+      "drop-shadow(0 0 18px rgba(245,158,11,0.22))",
+  }}
+/>
 
               <h1
                 style={{
@@ -340,13 +352,16 @@ const Login = () => {
                     "54px",
 
                   fontWeight:
-                    "850",
+                    "900",
 
                   lineHeight:
                     "1.05",
 
                   marginBottom:
                     "18px",
+
+                  letterSpacing:
+                    "1px",
                 }}
               >
                 LAYRITHM
