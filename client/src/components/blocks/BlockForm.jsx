@@ -163,10 +163,6 @@ const BlockForm = ({
         </option>
 
         <option>
-          Complex
-        </option>
-
-        <option>
           Critical
         </option>
       </select>

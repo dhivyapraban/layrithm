@@ -334,7 +334,7 @@ const Dashboard = () => {
       <div>
         <h2
           style={{
-            fontSize: "28px",
+            fontSize: "clamp(20px, 2vw, 28px)",
             fontWeight: "800",
             marginBottom: "8px",
             color: "#ffffff",
@@ -770,7 +770,7 @@ const Dashboard = () => {
       style={{
         display: "grid",
         gridTemplateColumns:
-          "repeat(auto-fit, minmax(320px, 1fr))",
+          "repeat(auto-fit, minmax(340px, 1fr))",
         gap: "24px",
       }}
     >
@@ -956,7 +956,7 @@ const Dashboard = () => {
               style={{
                 display: "grid",
                 gridTemplateColumns:
-                  "1fr 1fr 1fr",
+                  "repeat(auto-fit, minmax(110px, 1fr))",
                 gap: "14px",
               }}
             >
