@@ -1,11 +1,11 @@
 # LAYRITHM
 ### Analog Layout Workflow Intelligence Platform
 
-<p align="center">
+<p>
     <img src="README_ASSETS/logo.png" width="160" />
 </p>
 
-<p align="center">
+<p>
   Real-Time Workflow Orchestration & Engineering Traceability Platform
   <br/>
   Built for Semiconductor Analog Layout Teams
