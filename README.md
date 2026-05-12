@@ -2,7 +2,7 @@
 ### Analog Layout Workflow Intelligence Platform
 
 <p>
-    <img src="README_ASSETS/logo.png" width="160" />
+    <img src="README_ASSETS/logo.png" width="160" style="margin-right: 2px;" />
 </p>
 
 <p>
