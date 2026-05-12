@@ -2,6 +2,10 @@
 ### Analog Layout Workflow Intelligence Platform
 
 <p align="center">
+    <img src="README_ASSETS/logo.png" width="120" />
+</p>
+
+<p align="center">
   Real-Time Workflow Orchestration & Engineering Traceability Platform
   <br/>
   Built for Semiconductor Analog Layout Teams
